@@ -2,374 +2,825 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Lou Botanicals | Ventas Demográficas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Lou Botanicals | Dashboard de Ventas Demográficas</title>
 <style>
 :root {
-  --bg: #fff8fb;
-  --panel: #ffffff;
-  --panel-2: #fff2f7;
-  --ink: #2b1e24;
-  --muted: #7d6570;
-  --rose: #d8809e;
-  --rose-2: #f1cad7;
-  --rose-3: #f8e3eb;
-  --mauve: #8a4b64;
-  --green: #6c9a83;
-  --gold: #c49b5a;
-  --line: #efd2dd;
-  --shadow: 0 18px 50px rgba(132, 62, 91, .12);
+  --bg: #fff7fb;
+  --bg-2: #fff0f6;
+  --surface: rgba(255,255,255,.88);
+  --surface-solid: #ffffff;
+  --surface-soft: #fff4f8;
+  --ink: #281a22;
+  --ink-2: #4c3340;
+  --muted: #866b77;
+  --muted-2: #a78c98;
+  --rose-900: #7d3654;
+  --rose-700: #b45f80;
+  --rose-500: #dd8eaa;
+  --rose-300: #f0bfd0;
+  --rose-200: #f8ddea;
+  --gold: #c69a5b;
+  --green: #759b83;
+  --line: rgba(178, 95, 128, .20);
+  --line-2: rgba(178, 95, 128, .13);
+  --shadow: 0 18px 60px rgba(126, 54, 84, .12);
+  --shadow-soft: 0 10px 30px rgba(126, 54, 84, .08);
+  --radius-xl: 30px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --container: 1480px;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: radial-gradient(circle at top left, #ffeaf2 0, rgba(255,234,242,.4) 28%, transparent 46%), var(--bg);
   color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 10% -10%, rgba(248, 188, 208, .52), transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(255, 227, 238, .8), transparent 30%),
+    linear-gradient(180deg, #fff8fb 0%, #fffdfd 48%, #fff7fb 100%);
 }
-.header {
-  padding: 34px 32px 22px;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(135deg, #fff5f9 0%, #ffffff 55%, #f9e2eb 100%);
+button, input, select { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+.app-shell { width: min(var(--container), calc(100% - 48px)); margin: 0 auto; }
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0 20px;
 }
-.header-inner { max-width: 1420px; margin: 0 auto; }
+.hero::before {
+  content:"";
+  position:absolute;
+  inset: 10px max(-8vw, -60px) auto auto;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(221,142,170,.25), transparent 62%);
+  pointer-events:none;
+}
+.hero-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, .55fr);
+  gap: 22px;
+  align-items: stretch;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,244,248,.86));
+  box-shadow: var(--shadow);
+}
+.brandline { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom: 14px; }
+.mark {
+  width: 42px; height: 42px; border-radius: 16px;
+  display:grid; place-items:center;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  background: linear-gradient(135deg, var(--rose-900), var(--rose-500));
+  box-shadow: 0 14px 28px rgba(180,95,128,.24);
+}
 .eyebrow {
-  display: inline-flex; gap: 8px; align-items: center;
-  color: var(--mauve); font-size: 12px; letter-spacing: .11em; text-transform: uppercase; font-weight: 800;
+  display:inline-flex; align-items:center; gap:8px;
+  color: var(--rose-900);
+  font-weight: 850;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  font-size: 12px;
 }
-.dot { width: 8px; height: 8px; border-radius: 99px; background: var(--rose); display: inline-block; }
-h1 { font-size: clamp(28px, 4vw, 52px); line-height: 1.02; margin: 12px 0 10px; letter-spacing: -.04em; }
-.subtitle { color: var(--muted); max-width: 940px; font-size: 16px; line-height: 1.55; margin: 0; }
-.badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.eyebrow::before { content:""; width: 8px; height: 8px; border-radius:999px; background: var(--rose-500); }
+h1 {
+  margin: 0;
+  max-width: 920px;
+  font-size: clamp(34px, 4.9vw, 68px);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+.subtitle {
+  margin: 16px 0 0;
+  max-width: 910px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.55vw, 18px);
+  line-height: 1.6;
+}
+.badges { display:flex; flex-wrap:wrap; gap:10px; margin-top: 20px; }
 .badge {
-  border: 1px solid var(--line); background: rgba(255,255,255,.7); color: #654456; padding: 8px 12px;
-  border-radius: 999px; font-size: 13px; font-weight: 700;
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.76);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(126,54,84,.06);
 }
-.container { max-width: 1420px; margin: 0 auto; padding: 28px 32px 42px; }
-.grid-kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 18px; }
+.badge .mini-dot { width:6px; height:6px; border-radius:50%; background:var(--rose-500); }
+.hero-panel {
+  display:grid;
+  gap: 14px;
+  align-content: stretch;
+}
+.hero-metric {
+  border: 1px solid var(--line-2);
+  border-radius: 24px;
+  background: rgba(255,255,255,.70);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+}
+.hero-metric small { display:block; color:var(--muted); font-size:12px; font-weight:850; letter-spacing:.09em; text-transform:uppercase; }
+.hero-metric strong { display:block; margin-top:8px; font-size: clamp(22px, 3vw, 34px); letter-spacing:-.04em; line-height:1; }
+.hero-metric span { display:block; margin-top:8px; color:var(--muted); font-size:13px; line-height:1.35; }
+.main { padding: 12px 0 48px; }
+.kpi-grid {
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 6px;
+}
 .card {
-  background: rgba(255,255,255,.86); border: 1px solid var(--line); border-radius: 24px;
-  box-shadow: var(--shadow); overflow: hidden;
+  position:relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow:hidden;
 }
-.kpi { padding: 18px; position: relative; min-height: 128px; }
-.kpi::after { content: ""; position: absolute; inset: auto 18px 18px auto; width: 46px; height: 46px; border-radius: 18px; background: linear-gradient(135deg, var(--rose-2), #fff); opacity:.8; }
-.kpi .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
-.kpi .value { margin-top: 10px; font-size: clamp(22px, 2.3vw, 34px); line-height: 1; font-weight: 900; letter-spacing: -.03em; }
-.kpi .note { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.35; max-width: 88%; }
-.controls {
-  display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  padding: 14px; margin: 18px 0; background: #fff; border: 1px solid var(--line); border-radius: 20px;
+.card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(135deg, rgba(255,255,255,.55), transparent 44%);
+  pointer-events:none;
 }
-.segmented { display: inline-flex; gap: 6px; padding: 5px; background: var(--rose-3); border-radius: 999px; }
-.segmented button, .select, .export-btn {
-  border: 0; background: transparent; color: var(--mauve); border-radius: 999px; padding: 9px 13px;
-  font-weight: 800; cursor: pointer; font-size: 13px;
+.kpi-card { min-height: 142px; padding: 20px; }
+.kpi-card .top { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; position:relative; z-index:1; }
+.icon-bubble {
+  width:42px; height:42px; border-radius:16px;
+  display:grid; place-items:center;
+  background: linear-gradient(135deg, var(--rose-200), #fff);
+  color: var(--rose-900);
+  font-weight: 950;
+  box-shadow: 0 10px 20px rgba(126,54,84,.09);
 }
-.segmented button.active { background: #fff; box-shadow: 0 8px 20px rgba(132,62,91,.14); color: var(--ink); }
-.select { border: 1px solid var(--line); background: #fff; }
-.export-btn { border: 1px solid var(--line); background: #fff; color: var(--ink); }
-.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.chart-card { padding: 20px; }
-.chart-title { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; }
-.chart-title h2 { margin:0; font-size:22px; letter-spacing:-.02em; }
-.chart-title p { margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.45; }
-.chart-total { text-align:right; min-width: 150px; }
-.chart-total .small { color:var(--muted); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; }
-.chart-total .big { font-size:20px; font-weight:900; margin-top:4px; }
-.chart-body { display:grid; grid-template-columns: 260px 1fr; gap:20px; align-items:center; margin-top:16px; }
-.donut-wrap { position:relative; width:260px; height:260px; }
-.donut-wrap svg { width:100%; height:100%; overflow:visible; }
-.center-label { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; pointer-events:none; }
-.center-label strong { font-size:24px; line-height:1; letter-spacing:-.03em; }
-.center-label span { color:var(--muted); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; margin-top:6px; }
-.legend { display:grid; gap:8px; max-height:280px; overflow:auto; padding-right: 6px; }
-.legend-item { display:grid; grid-template-columns: 12px 1fr auto; gap:8px; align-items:center; padding:8px; border-radius:12px; background:#fff7fa; border:1px solid #f4d9e3; }
-.swatch { width:12px; height:12px; border-radius:4px; }
-.legend-name { font-weight:800; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.legend-val { font-size:12px; color:var(--muted); font-weight:800; }
-.insights { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin:18px 0; }
-.insight { padding:16px; background: #fff; border:1px solid var(--line); border-radius:20px; box-shadow: var(--shadow); }
-.insight h3 { margin:0 0 8px; font-size:15px; }
-.insight p { margin:0; color:var(--muted); line-height:1.45; font-size:13px; }
-.tables { display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-top:18px; }
-.table-card { padding:18px; }
-.table-head { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px; }
-.table-head h2 { margin:0; font-size:20px; }
-.search { border:1px solid var(--line); border-radius:999px; padding:9px 12px; min-width:190px; outline:none; }
-.table-scroll { max-height:520px; overflow:auto; border:1px solid var(--line); border-radius:16px; }
-table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
-th { position:sticky; top:0; background:#fff2f7; z-index:1; text-align:left; padding:11px 10px; color:#5c4050; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
-td { padding:10px; border-top:1px solid #f2dce5; vertical-align:middle; }
-tbody tr:hover { background:#fff9fc; }
+.kpi-label { color:var(--muted); font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
+.kpi-value { position:relative; z-index:1; margin-top: 14px; font-size: clamp(25px, 2.45vw, 38px); line-height:1; font-weight:950; letter-spacing:-.045em; }
+.kpi-note { position:relative; z-index:1; margin-top: 9px; color:var(--muted); font-size:13px; line-height:1.36; }
+.toolbar-wrap {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  margin: 18px 0;
+}
+.toolbar {
+  display:flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+}
+.segmented {
+  display:flex;
+  gap: 6px;
+  padding: 5px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+}
+.segmented button, .select, .export-btn, .search {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  min-height: 42px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 850;
+  color: var(--rose-900);
+  background: transparent;
+}
+.segmented button { cursor:pointer; }
+.segmented button.active {
+  color: var(--ink);
+  background: #fff;
+  border-color: var(--line);
+  box-shadow: 0 10px 20px rgba(126,54,84,.10);
+}
+.toolbar-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end; }
+.select, .export-btn, .search {
+  background: #fff;
+  border-color: var(--line);
+  box-shadow: 0 8px 18px rgba(126,54,84,.05);
+}
+.export-btn { cursor:pointer; color: var(--ink-2); }
+.export-btn:hover, .segmented button:hover { transform: translateY(-1px); }
+.dashboard-grid {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.chart-card { padding: clamp(18px, 2.25vw, 26px); }
+.card-head {
+  position:relative; z-index:1;
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  align-items:flex-start;
+  margin-bottom: 18px;
+}
+.card-title h2 { margin:0; font-size: clamp(21px, 2vw, 28px); line-height:1.1; letter-spacing:-.035em; }
+.card-title p { margin:7px 0 0; color:var(--muted); font-size:13px; line-height:1.45; }
+.total-pill {
+  min-width: 156px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: rgba(255,255,255,.72);
+  text-align:right;
+}
+.total-pill small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em; font-weight:900; }
+.total-pill strong { display:block; margin-top:5px; font-size:18px; letter-spacing:-.035em; }
+.chart-layout {
+  position:relative; z-index:1;
+  display:grid;
+  grid-template-columns: 286px minmax(0,1fr);
+  gap: 22px;
+  align-items:center;
+}
+.donut {
+  position:relative;
+  width: min(286px, 100%);
+  aspect-ratio: 1 / 1;
+  margin-inline:auto;
+  filter: drop-shadow(0 18px 28px rgba(126,54,84,.10));
+}
+.donut svg { width:100%; height:100%; overflow:visible; }
+.donut path { transition: opacity .18s ease, transform .18s ease; transform-origin: 130px 130px; }
+.donut path:hover { opacity:.82; transform: scale(1.015); }
+.center-label {
+  position:absolute;
+  inset: 17%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:999px;
+  background: radial-gradient(circle, rgba(255,255,255,.94), rgba(255,255,255,.70));
+  border: 1px solid rgba(178,95,128,.10);
+}
+.center-label strong { font-size: clamp(20px, 2.2vw, 30px); line-height: .95; letter-spacing:-.04em; }
+.center-label span { margin-top: 7px; color:var(--muted); font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
+.legend {
+  display:grid;
+  gap: 9px;
+  max-height: 318px;
+  overflow:auto;
+  padding-right: 4px;
+}
+.legend::-webkit-scrollbar, .table-scroll::-webkit-scrollbar { width: 9px; height: 9px; }
+.legend::-webkit-scrollbar-thumb, .table-scroll::-webkit-scrollbar-thumb { background: var(--rose-200); border-radius: 999px; }
+.legend-item {
+  display:grid;
+  grid-template-columns: 12px minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  padding: 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 15px;
+  background: rgba(255,255,255,.68);
+}
+.swatch { width: 12px; height: 12px; border-radius: 4px; }
+.legend-label { min-width:0; }
+.legend-label b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }
+.legend-label span { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+.legend-value { text-align:right; font-weight:900; font-size:13px; white-space:nowrap; }
+.insight-grid {
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.insight-card { padding:18px; min-height:128px; }
+.insight-card h3 { position:relative; z-index:1; margin:0; font-size:15px; letter-spacing:-.02em; }
+.insight-card p { position:relative; z-index:1; margin:10px 0 0; color:var(--muted); line-height:1.45; font-size:14px; }
+.tables-grid {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.table-card { padding: 0; }
+.table-head {
+  position:relative; z-index:2;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--line-2);
+}
+.table-head h2 { margin:0; font-size:19px; letter-spacing:-.025em; }
+.search { width: min(260px, 100%); color:var(--ink); outline:none; }
+.search::placeholder { color: var(--muted-2); }
+.table-scroll {
+  position:relative; z-index:1;
+  max-height: 520px;
+  overflow:auto;
+}
+table { width:100%; border-collapse: separate; border-spacing:0; min-width: 760px; }
+th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #fff7fa;
+  color: var(--rose-900);
+  text-align:left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  vertical-align: middle;
+}
+tr:hover td { background: rgba(255,244,248,.65); }
 .num { text-align:right; font-variant-numeric: tabular-nums; }
-.rank { font-weight:900; color:var(--mauve); }
-.barcell { min-width:120px; }
-.bar { height:8px; background:#f6d8e3; border-radius:999px; overflow:hidden; }
-.bar > span { display:block; height:100%; background:linear-gradient(90deg,#d8809e,#8a4b64); border-radius:999px; }
-.validation { margin-top:18px; padding:20px; }
-.validation h2 { margin:0 0 14px; font-size:22px; }
-.val-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; }
-.val-item { background:var(--panel-2); border:1px solid var(--line); border-radius:16px; padding:12px; }
-.val-item .k { color:var(--muted); font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.07em; }
-.val-item .v { margin-top:6px; font-size:18px; font-weight:900; }
-.method { margin-top:14px; padding:14px; border-left:4px solid var(--rose); background:#fff9fc; border-radius:12px; color:#654456; line-height:1.5; font-size:13px; }
-.footer-note { margin-top:14px; color:var(--muted); font-size:12px; line-height:1.5; }
-@media (max-width: 1150px) {
-  .grid-kpis { grid-template-columns: repeat(2, 1fr); }
-  .charts, .tables, .insights { grid-template-columns: 1fr; }
-  .chart-body { grid-template-columns: 1fr; justify-items:center; }
-  .legend { width:100%; }
-  .val-grid { grid-template-columns: repeat(2,1fr); }
+.rank { font-weight: 950; color: var(--rose-900); }
+.location-cell { font-weight: 900; color: var(--ink); }
+.bar-cell { min-width:120px; }
+.inline-bar { height:8px; border-radius:999px; background:#f7e5ec; overflow:hidden; }
+.inline-bar span { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, var(--rose-700), var(--rose-300)); }
+.product-section { margin-top: 18px; padding: clamp(18px, 2.25vw, 26px); }
+.product-toolbar {
+  position:relative; z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap: 12px;
+  align-items:center;
+  margin: 18px 0;
 }
-@media (max-width: 640px) {
-  .header { padding: 28px 18px 20px; }
-  .container { padding: 18px; }
-  .grid-kpis { grid-template-columns: 1fr; }
+.product-toolbar .left { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.product-panel {
+  position:relative; z-index:1;
+  display:grid;
+  grid-template-columns: minmax(280px, .95fr) minmax(0, 1.05fr);
+  gap: 16px;
+}
+.product-list { display:grid; gap:10px; }
+.product-item {
+  display:grid;
+  grid-template-columns: 32px minmax(0,1fr) auto;
+  gap: 12px;
+  align-items:center;
+  padding: 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: rgba(255,255,255,.70);
+}
+.product-rank {
+  width:32px; height:32px; border-radius:12px;
+  display:grid; place-items:center;
+  background: linear-gradient(135deg, var(--rose-700), var(--rose-300));
+  color:#fff;
+  font-weight:950;
+}
+.product-name { font-weight: 900; color:var(--ink); line-height:1.25; }
+.product-meta { margin-top: 5px; color: var(--muted); font-size: 12px; line-height:1.35; }
+.product-qty { font-size: 18px; font-weight: 950; letter-spacing:-.035em; text-align:right; white-space:nowrap; }
+.product-table-wrap { border: 1px solid var(--line-2); border-radius: 20px; overflow:auto; background: rgba(255,255,255,.62); }
+.validation { margin-top:18px; padding: clamp(18px, 2.25vw, 26px); }
+.validation h2 { position:relative; z-index:1; margin:0 0 16px; font-size:22px; letter-spacing:-.03em; }
+.val-grid { position:relative; z-index:1; display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.val-item {
+  border:1px solid var(--line-2);
+  background:rgba(255,255,255,.70);
+  border-radius:18px;
+  padding:14px;
+}
+.val-item small { display:block; color:var(--muted); font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; }
+.val-item strong { display:block; margin-top:7px; font-size:20px; letter-spacing:-.035em; }
+.footer-space { height: 10px; }
+@media (max-width: 1180px) {
+  .hero-card { grid-template-columns: 1fr; }
+  .hero-panel { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .dashboard-grid, .tables-grid { grid-template-columns: 1fr; }
+  .chart-layout { grid-template-columns: 310px minmax(0,1fr); }
+  .val-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 860px) {
+  .app-shell { width: min(100% - 28px, var(--container)); }
+  .hero { padding-top: 14px; }
+  .hero-card { border-radius: 28px; padding: 20px; }
+  .hero-panel { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .toolbar-wrap { position: static; }
+  .toolbar { align-items:stretch; }
+  .segmented { width:100%; display:grid; grid-template-columns: repeat(3, 1fr); border-radius: 18px; }
+  .segmented button { border-radius: 14px; padding-inline: 8px; }
+  .toolbar-actions { width:100%; justify-content:stretch; }
+  .toolbar-actions > * { flex: 1 1 160px; }
+  .chart-layout { grid-template-columns: 1fr; }
+  .donut { width: min(288px, 82vw); }
+  .legend { max-height: 260px; }
+  .card-head { flex-direction:column; }
+  .total-pill { text-align:left; min-width:0; width:100%; }
+  .insight-grid { grid-template-columns: 1fr; }
+  .product-panel { grid-template-columns: 1fr; }
+  .product-toolbar .left, .product-toolbar .left .select { width:100%; }
+  .product-toolbar .select, .product-toolbar .export-btn { flex: 1 1 100%; width:100%; }
+}
+@media (max-width: 560px) {
+  body { background: linear-gradient(180deg, #fff8fb 0%, #fff 55%, #fff7fb 100%); }
+  .app-shell { width: min(100% - 20px, var(--container)); }
+  .brandline { align-items:flex-start; }
+  .mark { width:38px; height:38px; border-radius:14px; }
+  h1 { font-size: clamp(32px, 11vw, 44px); }
+  .subtitle { font-size:14px; }
+  .badges { gap:8px; }
+  .badge { font-size:12px; padding:8px 10px; }
+  .kpi-grid { grid-template-columns: 1fr; gap:12px; }
+  .kpi-card { min-height: unset; }
+  .chart-card, .product-section, .validation { border-radius: 24px; padding: 16px; }
+  .legend-item { grid-template-columns: 10px minmax(0,1fr); }
+  .legend-value { grid-column: 2; text-align:left; }
+  .table-head { align-items:stretch; }
+  .table-head .search { width:100%; }
   .val-grid { grid-template-columns: 1fr; }
-  .chart-title { flex-direction:column; }
-  .chart-total { text-align:left; }
+  .product-item { grid-template-columns: 30px minmax(0,1fr); }
+  .product-qty { grid-column: 2; text-align:left; font-size:16px; }
 }
 @media print {
   body { background:#fff; }
-  .controls, .export-btn, .search { display:none !important; }
-  .card { box-shadow:none; break-inside:avoid; }
-  .table-scroll { max-height:none; overflow:visible; }
+  .toolbar-wrap, .export-btn, .search { display:none !important; }
+  .app-shell { width:100%; }
+  .hero-card, .card { box-shadow:none; break-inside: avoid; }
+  .table-scroll, .legend, .product-table-wrap { max-height:none; overflow:visible; }
 }
 </style>
 </head>
 <body>
-<header class="header">
-  <div class="header-inner">
-    <div class="eyebrow"><span class="dot"></span> Lou Botanicals · ventas demográficas</div>
-    <h1>Dashboard de ventas por ubicación</h1>
-    <p class="subtitle">Análisis de pedidos, clientes y ventas por <b>departamentos fuera de Lima</b> y por <b>distritos de Lima Metropolitana</b>. Los montos usan <b>Operación Gravada</b>, por lo tanto están sin IGV; adicionalmente se descuenta envío cuando existe en la base detallada.</p>
-    <div class="badges">
-      <span class="badge">Periodo: 01/01/2026 al 30/06/2026</span>
-      <span class="badge">Sin IGV</span>
-      <span class="badge">Sin envíos</span>
-      <span class="badge">Cruce por Serie + Correlativo</span>
+<header class="hero app-shell">
+  <section class="hero-card">
+    <div>
+      <div class="brandline">
+        <div class="mark">LB</div>
+        <div class="eyebrow">Lou Botanicals · ventas demográficas</div>
+      </div>
+      <h1>Dashboard de ventas por ubicación</h1>
+      <p class="subtitle">Vista ejecutiva para comparar ventas, pedidos y clientes por <b>departamentos fuera de Lima</b> y por <b>distritos de Lima</b>, con ranking visual y Top 5 productos por sitio.</p>
+      <div class="badges">
+        <span class="badge"><span class="mini-dot"></span>Periodo: 01/01/2026 al 30/06/2026</span>
+        <span class="badge"><span class="mini-dot"></span>Sin IGV</span>
+        <span class="badge"><span class="mini-dot"></span>Sin envíos</span>
+        <span class="badge"><span class="mini-dot"></span>Pedidos, clientes y productos</span>
+      </div>
     </div>
-  </div>
+    <aside class="hero-panel">
+      <div class="hero-metric"><small>Venta neta total</small><strong id="hero-sales">—</strong><span>Base validada para lectura comercial.</span></div>
+      <div class="hero-metric"><small>Cobertura con ubicación</small><strong id="hero-coverage">—</strong><span>Lima distritos + provincias identificadas.</span></div>
+    </aside>
+  </section>
 </header>
-<main class="container">
-  <section class="grid-kpis" id="kpis"></section>
 
-  <section class="controls">
-    <div class="segmented" aria-label="Métrica">
-      <button class="metric-btn active" data-metric="ventas">Ventas S/</button>
-      <button class="metric-btn" data-metric="pedidos">Pedidos</button>
-      <button class="metric-btn" data-metric="clientes">Clientes</button>
-    </div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-      <select id="topSelect" class="select" title="Cantidad de segmentos visibles">
-        <option value="8">Top 8 + otros</option>
-        <option value="12" selected>Top 12 + otros</option>
-        <option value="20">Top 20 + otros</option>
-        <option value="999">Todo</option>
-      </select>
-      <button class="export-btn" onclick="window.print()">Imprimir / PDF</button>
-      <button class="export-btn" onclick="downloadCSV('nonlima')">CSV departamentos</button>
-      <button class="export-btn" onclick="downloadCSV('lima')">CSV Lima</button>
+<main class="main app-shell">
+  <section class="kpi-grid" id="kpis"></section>
+
+  <section class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="segmented" aria-label="Métrica principal">
+        <button class="metric-btn active" type="button" data-metric="ventas">Ventas S/</button>
+        <button class="metric-btn" type="button" data-metric="pedidos">Pedidos</button>
+        <button class="metric-btn" type="button" data-metric="clientes">Clientes</button>
+      </div>
+      <div class="toolbar-actions">
+        <select id="topSelect" class="select" title="Cantidad de segmentos visibles">
+          <option value="8">Top 8 + otros</option>
+          <option value="12" selected>Top 12 + otros</option>
+          <option value="20">Top 20 + otros</option>
+          <option value="999">Todo</option>
+        </select>
+        <button class="export-btn" type="button" onclick="window.print()">Imprimir / PDF</button>
+        <button class="export-btn" type="button" onclick="downloadCSV('nonlima')">CSV departamentos</button>
+        <button class="export-btn" type="button" onclick="downloadCSV('lima')">CSV Lima</button>
+      </div>
     </div>
   </section>
 
-  <section class="charts">
+  <section class="dashboard-grid">
     <article class="card chart-card">
-      <div class="chart-title">
-        <div>
+      <div class="card-head">
+        <div class="card-title">
           <h2>Departamentos fuera de Lima</h2>
-          <p>Excluye Lima y registros sin ubicación. Callao se conserva como grupo separado.</p>
+          <p>Participación porcentual por departamento. Callao se mantiene como grupo separado.</p>
         </div>
-        <div class="chart-total"><div class="small">Total visualizado</div><div class="big" id="total-nonlima"></div></div>
+        <div class="total-pill"><small>Total visualizado</small><strong id="total-nonlima">—</strong></div>
       </div>
-      <div class="chart-body">
-        <div class="donut-wrap"><svg id="chart-nonlima" viewBox="0 0 260 260"></svg><div class="center-label"><strong id="center-nonlima"></strong><span id="center-nonlima-label"></span></div></div>
+      <div class="chart-layout">
+        <div class="donut"><svg id="chart-nonlima" viewBox="0 0 260 260" role="img" aria-label="Gráfico de dona de departamentos fuera de Lima"></svg><div class="center-label"><strong id="center-nonlima">—</strong><span id="center-nonlima-label">Ventas</span></div></div>
         <div class="legend" id="legend-nonlima"></div>
       </div>
     </article>
+
     <article class="card chart-card">
-      <div class="chart-title">
-        <div>
-          <h2>Lima Metropolitana por distritos</h2>
-          <p>Solo registros donde el origen geográfico llega como LIMA y el detalle trae distrito.</p>
+      <div class="card-head">
+        <div class="card-title">
+          <h2>Lima por distritos</h2>
+          <p>Un solo gráfico para analizar peso comercial de cada distrito de Lima.</p>
         </div>
-        <div class="chart-total"><div class="small">Total visualizado</div><div class="big" id="total-lima"></div></div>
+        <div class="total-pill"><small>Total visualizado</small><strong id="total-lima">—</strong></div>
       </div>
-      <div class="chart-body">
-        <div class="donut-wrap"><svg id="chart-lima" viewBox="0 0 260 260"></svg><div class="center-label"><strong id="center-lima"></strong><span id="center-lima-label"></span></div></div>
+      <div class="chart-layout">
+        <div class="donut"><svg id="chart-lima" viewBox="0 0 260 260" role="img" aria-label="Gráfico de dona de distritos de Lima"></svg><div class="center-label"><strong id="center-lima">—</strong><span id="center-lima-label">Ventas</span></div></div>
         <div class="legend" id="legend-lima"></div>
       </div>
     </article>
   </section>
 
-  <section class="insights" id="insights"></section>
+  <section class="insight-grid" id="insights"></section>
 
-  <section class="tables">
+  <section class="tables-grid">
     <article class="card table-card">
-      <div class="table-head"><h2>Tabla completa · Departamentos fuera de Lima</h2><input class="search" id="search-nonlima" placeholder="Buscar departamento"></div>
+      <div class="table-head"><h2>Tabla completa · Departamentos fuera de Lima</h2><input class="search" id="search-nonlima" placeholder="Buscar departamento" autocomplete="off"></div>
       <div class="table-scroll"><table id="table-nonlima"></table></div>
     </article>
     <article class="card table-card">
-      <div class="table-head"><h2>Tabla completa · Distritos de Lima</h2><input class="search" id="search-lima" placeholder="Buscar distrito"></div>
+      <div class="table-head"><h2>Tabla completa · Distritos de Lima</h2><input class="search" id="search-lima" placeholder="Buscar distrito" autocomplete="off"></div>
       <div class="table-scroll"><table id="table-lima"></table></div>
     </article>
   </section>
 
-  <section class="card validation">
-    <h2>Corroboración de base y criterio de cálculo</h2>
-    <div class="val-grid" id="validation-grid"></div>
-    <div class="method">
-      <b>Criterio aplicado:</b> ventas = Operación Gravada de la base de ventas, por lo tanto sin IGV. Se descuenta envío sin IGV desde la base detallada cuando existe; en este archivo el envío total detectado es S/ 0.00. Los pedidos se cuentan como documentos válidos no anulados, excluyendo notas de crédito. Las notas de crédito se aplican como ajuste negativo de ventas al documento original cuando el original existe en el detalle; si no se encuentra, se mantiene en “Sin ubicación”.
+  <section class="card product-section">
+    <div class="card-head">
+      <div class="card-title">
+        <h2>Top 5 productos por ubicación</h2>
+        <p>Selecciona un departamento o distrito para revisar los productos con mayor cantidad vendida.</p>
+      </div>
+      <div class="total-pill"><small>Métrica</small><strong>Cantidad</strong></div>
     </div>
-    <p class="footer-note">Nota técnica: la base detallada tiene filas por componente/producto, especialmente en packs. Por eso el dashboard no suma filas de detalle para venta monetaria; usa el reporte de ventas como fuente monetaria y el detalle solo para ubicación.</p>
+    <div class="product-toolbar">
+      <div class="left">
+        <select id="productKind" class="select">
+          <option value="nonlima">Departamentos fuera de Lima</option>
+          <option value="lima">Distritos de Lima</option>
+        </select>
+        <select id="productLocation" class="select"></select>
+      </div>
+      <button class="export-btn" type="button" onclick="downloadProductCSV()">CSV Top productos</button>
+    </div>
+    <div class="product-panel">
+      <div class="product-list" id="productTopList"></div>
+      <div class="product-table-wrap"><table id="productTopTable"></table></div>
+    </div>
   </section>
+
+  <section class="card validation">
+    <h2>Corroboración rápida</h2>
+    <div class="val-grid" id="validation-grid"></div>
+  </section>
+  <div class="footer-space"></div>
 </main>
-<script id="dashboard-data" type="application/json">{"summary": {"report_generated": "2026-07-02 18:45", "period": "01/01/2026 al 30/06/2026", "total_positive_orders": 6782, "total_positive_sales_no_igv_no_shipping": 1379145.93, "total_nc_count": 41, "total_nc_amount_no_igv": -4674.82, "total_net_sales_no_igv_no_shipping": 1374471.11, "total_clients": 4446, "orders_lima_districts": 4374, "sales_lima_districts": 926906.45, "clients_lima_districts": 2788, "orders_non_lima": 960, "sales_non_lima": 211274.92, "clients_non_lima": 654, "orders_unknown": 1405, "sales_unknown": 226656.14, "orders_lima_province_not_district": 43, "sales_lima_province_not_district": 9633.6, "clients_lima_province_not_district": 35, "sales_rows": 6975, "sales_valid_rows": 6823, "sales_anulled_rows": 152, "sales_credit_note_rows": 41, "detail_rows": 22093, "detail_unique_keys": 6932, "positive_orders_matched_detail": 6782, "positive_orders_unmatched_detail": 0, "credit_notes_allocated_location": 29, "credit_notes_unallocated_location": 12, "shipping_total_incl_detail_unique": 0.0, "detail_keys_not_positive_sales": 150, "pct_orders_unknown": 20.72, "pct_sales_unknown": 16.49, "pct_sales_lima": 67.44, "pct_sales_non_lima": 15.37}, "chartTotals": {"nonlima": {"ventas": 211274.92, "pedidos": 960.0, "clientes": 654.0}, "lima": {"ventas": 926906.45, "pedidos": 4374.0, "clientes": 2796.0}}, "nonlima": [{"label": "LA LIBERTAD", "ventas": 30137.07, "pedidos": 133, "clientes": 89, "ticket_promedio": 226.59, "pct_ventas": 14.26, "pct_pedidos": 13.85, "pct_clientes": 13.61}, {"label": "AREQUIPA", "ventas": 25293.94, "pedidos": 110, "clientes": 79, "ticket_promedio": 229.94, "pct_ventas": 11.97, "pct_pedidos": 11.46, "pct_clientes": 12.08}, {"label": "CALLAO", "ventas": 25111.99, "pedidos": 142, "clientes": 89, "ticket_promedio": 176.84, "pct_ventas": 11.89, "pct_pedidos": 14.79, "pct_clientes": 13.61}, {"label": "LAMBAYEQUE", "ventas": 17730.31, "pedidos": 82, "clientes": 53, "ticket_promedio": 216.22, "pct_ventas": 8.39, "pct_pedidos": 8.54, "pct_clientes": 8.1}, {"label": "ANCASH", "ventas": 15751.78, "pedidos": 61, "clientes": 45, "ticket_promedio": 258.23, "pct_ventas": 7.46, "pct_pedidos": 6.35, "pct_clientes": 6.88}, {"label": "ICA", "ventas": 15393.24, "pedidos": 66, "clientes": 43, "ticket_promedio": 233.23, "pct_ventas": 7.29, "pct_pedidos": 6.88, "pct_clientes": 6.57}, {"label": "PIURA", "ventas": 14746.68, "pedidos": 71, "clientes": 54, "ticket_promedio": 207.7, "pct_ventas": 6.98, "pct_pedidos": 7.4, "pct_clientes": 8.26}, {"label": "JUNIN", "ventas": 9360.52, "pedidos": 40, "clientes": 32, "ticket_promedio": 234.01, "pct_ventas": 4.43, "pct_pedidos": 4.17, "pct_clientes": 4.89}, {"label": "CAJAMARCA", "ventas": 8440.52, "pedidos": 41, "clientes": 27, "ticket_promedio": 205.87, "pct_ventas": 4.0, "pct_pedidos": 4.27, "pct_clientes": 4.13}, {"label": "CUSCO", "ventas": 8189.87, "pedidos": 40, "clientes": 29, "ticket_promedio": 204.75, "pct_ventas": 3.88, "pct_pedidos": 4.17, "pct_clientes": 4.43}, {"label": "PUNO", "ventas": 5735.31, "pedidos": 20, "clientes": 9, "ticket_promedio": 286.77, "pct_ventas": 2.71, "pct_pedidos": 2.08, "pct_clientes": 1.38}, {"label": "SAN MARTIN", "ventas": 4748.81, "pedidos": 22, "clientes": 14, "ticket_promedio": 215.86, "pct_ventas": 2.25, "pct_pedidos": 2.29, "pct_clientes": 2.14}, {"label": "APURIMAC", "ventas": 4383.51, "pedidos": 14, "clientes": 9, "ticket_promedio": 313.11, "pct_ventas": 2.07, "pct_pedidos": 1.46, "pct_clientes": 1.38}, {"label": "TACNA", "ventas": 4363.41, "pedidos": 17, "clientes": 14, "ticket_promedio": 256.67, "pct_ventas": 2.07, "pct_pedidos": 1.77, "pct_clientes": 2.14}, {"label": "UCAYALI", "ventas": 4054.45, "pedidos": 17, "clientes": 11, "ticket_promedio": 238.5, "pct_ventas": 1.92, "pct_pedidos": 1.77, "pct_clientes": 1.68}, {"label": "AYACUCHO", "ventas": 3319.34, "pedidos": 20, "clientes": 14, "ticket_promedio": 165.97, "pct_ventas": 1.57, "pct_pedidos": 2.08, "pct_clientes": 2.14}, {"label": "PASCO", "ventas": 2515.4, "pedidos": 8, "clientes": 6, "ticket_promedio": 314.43, "pct_ventas": 1.19, "pct_pedidos": 0.83, "pct_clientes": 0.92}, {"label": "TUMBES", "ventas": 2310.04, "pedidos": 11, "clientes": 7, "ticket_promedio": 210.0, "pct_ventas": 1.09, "pct_pedidos": 1.15, "pct_clientes": 1.07}, {"label": "LORETO", "ventas": 2246.74, "pedidos": 12, "clientes": 9, "ticket_promedio": 187.23, "pct_ventas": 1.06, "pct_pedidos": 1.25, "pct_clientes": 1.38}, {"label": "AMAZONAS", "ventas": 1698.44, "pedidos": 8, "clientes": 3, "ticket_promedio": 212.31, "pct_ventas": 0.8, "pct_pedidos": 0.83, "pct_clientes": 0.46}, {"label": "HUANCAVELICA", "ventas": 1468.82, "pedidos": 10, "clientes": 5, "ticket_promedio": 146.88, "pct_ventas": 0.7, "pct_pedidos": 1.04, "pct_clientes": 0.76}, {"label": "MOQUEGUA", "ventas": 1258.95, "pedidos": 6, "clientes": 4, "ticket_promedio": 209.82, "pct_ventas": 0.6, "pct_pedidos": 0.62, "pct_clientes": 0.61}, {"label": "HUANUCO", "ventas": 1059.98, "pedidos": 3, "clientes": 3, "ticket_promedio": 353.33, "pct_ventas": 0.5, "pct_pedidos": 0.31, "pct_clientes": 0.46}, {"label": "MADRE DE DIOS", "ventas": 1029.32, "pedidos": 2, "clientes": 2, "ticket_promedio": 514.66, "pct_ventas": 0.49, "pct_pedidos": 0.21, "pct_clientes": 0.31}, {"label": "EXTERIOR", "ventas": 926.48, "pedidos": 4, "clientes": 4, "ticket_promedio": 231.62, "pct_ventas": 0.44, "pct_pedidos": 0.42, "pct_clientes": 0.61}], "lima": [{"label": "SAN ISIDRO", "ventas": 128290.86, "pedidos": 295, "clientes": 193, "ticket_promedio": 434.88, "pct_ventas": 13.84, "pct_pedidos": 6.74, "pct_clientes": 6.9}, {"label": "SANTIAGO DE SURCO", "ventas": 125083.26, "pedidos": 702, "clientes": 470, "ticket_promedio": 178.18, "pct_ventas": 13.49, "pct_pedidos": 16.05, "pct_clientes": 16.81}, {"label": "MIRAFLORES", "ventas": 107056.45, "pedidos": 478, "clientes": 300, "ticket_promedio": 223.97, "pct_ventas": 11.55, "pct_pedidos": 10.93, "pct_clientes": 10.73}, {"label": "SAN BORJA", "ventas": 54159.5, "pedidos": 312, "clientes": 207, "ticket_promedio": 173.59, "pct_ventas": 5.84, "pct_pedidos": 7.13, "pct_clientes": 7.4}, {"label": "LA MOLINA", "ventas": 51535.92, "pedidos": 273, "clientes": 183, "ticket_promedio": 188.78, "pct_ventas": 5.56, "pct_pedidos": 6.24, "pct_clientes": 6.55}, {"label": "JESÚS MARÍA", "ventas": 39186.57, "pedidos": 202, "clientes": 128, "ticket_promedio": 193.99, "pct_ventas": 4.23, "pct_pedidos": 4.62, "pct_clientes": 4.58}, {"label": "CHORRILLOS", "ventas": 38048.88, "pedidos": 123, "clientes": 57, "ticket_promedio": 309.34, "pct_ventas": 4.1, "pct_pedidos": 2.81, "pct_clientes": 2.04}, {"label": "SAN MIGUEL", "ventas": 35258.52, "pedidos": 175, "clientes": 114, "ticket_promedio": 201.48, "pct_ventas": 3.8, "pct_pedidos": 4.0, "pct_clientes": 4.08}, {"label": "LIMA", "ventas": 24976.1, "pedidos": 127, "clientes": 79, "ticket_promedio": 196.66, "pct_ventas": 2.69, "pct_pedidos": 2.9, "pct_clientes": 2.83}, {"label": "MAGDALENA", "ventas": 24882.81, "pedidos": 130, "clientes": 89, "ticket_promedio": 191.41, "pct_ventas": 2.68, "pct_pedidos": 2.97, "pct_clientes": 3.18}, {"label": "SAN JUAN DE LURIGANCHO", "ventas": 23561.84, "pedidos": 131, "clientes": 83, "ticket_promedio": 179.86, "pct_ventas": 2.54, "pct_pedidos": 2.99, "pct_clientes": 2.97}, {"label": "PUEBLO LIBRE", "ventas": 23240.66, "pedidos": 119, "clientes": 80, "ticket_promedio": 195.3, "pct_ventas": 2.51, "pct_pedidos": 2.72, "pct_clientes": 2.86}, {"label": "SAN MARTÍN DE PORRES", "ventas": 22863.77, "pedidos": 116, "clientes": 73, "ticket_promedio": 197.1, "pct_ventas": 2.47, "pct_pedidos": 2.65, "pct_clientes": 2.61}, {"label": "LINCE", "ventas": 22785.04, "pedidos": 119, "clientes": 70, "ticket_promedio": 191.47, "pct_ventas": 2.46, "pct_pedidos": 2.72, "pct_clientes": 2.5}, {"label": "BARRANCO", "ventas": 22626.63, "pedidos": 62, "clientes": 39, "ticket_promedio": 364.95, "pct_ventas": 2.44, "pct_pedidos": 1.42, "pct_clientes": 1.39}, {"label": "SAN JUAN DE MIRAFLORES", "ventas": 19946.39, "pedidos": 98, "clientes": 51, "ticket_promedio": 203.53, "pct_ventas": 2.15, "pct_pedidos": 2.24, "pct_clientes": 1.82}, {"label": "LOS OLIVOS", "ventas": 19608.02, "pedidos": 108, "clientes": 71, "ticket_promedio": 181.56, "pct_ventas": 2.12, "pct_pedidos": 2.47, "pct_clientes": 2.54}, {"label": "SURQUILLO", "ventas": 19396.98, "pedidos": 114, "clientes": 77, "ticket_promedio": 170.15, "pct_ventas": 2.09, "pct_pedidos": 2.61, "pct_clientes": 2.75}, {"label": "ATE", "ventas": 16064.32, "pedidos": 104, "clientes": 62, "ticket_promedio": 154.46, "pct_ventas": 1.73, "pct_pedidos": 2.38, "pct_clientes": 2.22}, {"label": "COMAS", "ventas": 14107.61, "pedidos": 68, "clientes": 49, "ticket_promedio": 207.46, "pct_ventas": 1.52, "pct_pedidos": 1.55, "pct_clientes": 1.75}, {"label": "LA VICTORIA", "ventas": 11476.31, "pedidos": 65, "clientes": 42, "ticket_promedio": 176.56, "pct_ventas": 1.24, "pct_pedidos": 1.49, "pct_clientes": 1.5}, {"label": "SANTA ANITA", "ventas": 10658.98, "pedidos": 64, "clientes": 34, "ticket_promedio": 166.55, "pct_ventas": 1.15, "pct_pedidos": 1.46, "pct_clientes": 1.22}, {"label": "RÍMAC", "ventas": 9112.83, "pedidos": 54, "clientes": 26, "ticket_promedio": 168.76, "pct_ventas": 0.98, "pct_pedidos": 1.23, "pct_clientes": 0.93}, {"label": "BREÑA", "ventas": 9040.08, "pedidos": 42, "clientes": 31, "ticket_promedio": 215.24, "pct_ventas": 0.98, "pct_pedidos": 0.96, "pct_clientes": 1.11}, {"label": "VILLA EL SALVADOR", "ventas": 8453.86, "pedidos": 44, "clientes": 26, "ticket_promedio": 192.13, "pct_ventas": 0.91, "pct_pedidos": 1.01, "pct_clientes": 0.93}, {"label": "INDEPENDENCIA", "ventas": 6361.07, "pedidos": 33, "clientes": 20, "ticket_promedio": 192.76, "pct_ventas": 0.69, "pct_pedidos": 0.75, "pct_clientes": 0.72}, {"label": "VILLA MARÍA DEL TRIUNFO", "ventas": 6020.01, "pedidos": 39, "clientes": 28, "ticket_promedio": 154.36, "pct_ventas": 0.65, "pct_pedidos": 0.89, "pct_clientes": 1.0}, {"label": "SAN LUIS", "ventas": 5954.06, "pedidos": 33, "clientes": 21, "ticket_promedio": 180.43, "pct_ventas": 0.64, "pct_pedidos": 0.75, "pct_clientes": 0.75}, {"label": "PUENTE PIEDRA", "ventas": 5468.92, "pedidos": 33, "clientes": 17, "ticket_promedio": 165.72, "pct_ventas": 0.59, "pct_pedidos": 0.75, "pct_clientes": 0.61}, {"label": "CARABAYLLO", "ventas": 4255.28, "pedidos": 20, "clientes": 15, "ticket_promedio": 212.76, "pct_ventas": 0.46, "pct_pedidos": 0.46, "pct_clientes": 0.54}, {"label": "EL AGUSTINO", "ventas": 3147.6, "pedidos": 15, "clientes": 12, "ticket_promedio": 209.84, "pct_ventas": 0.34, "pct_pedidos": 0.34, "pct_clientes": 0.43}, {"label": "CHACLACAYO", "ventas": 2938.64, "pedidos": 13, "clientes": 12, "ticket_promedio": 226.05, "pct_ventas": 0.32, "pct_pedidos": 0.3, "pct_clientes": 0.43}, {"label": "PUNTA HERMOSA", "ventas": 2709.71, "pedidos": 17, "clientes": 9, "ticket_promedio": 159.39, "pct_ventas": 0.29, "pct_pedidos": 0.39, "pct_clientes": 0.32}, {"label": "LURIN", "ventas": 1865.49, "pedidos": 7, "clientes": 5, "ticket_promedio": 266.5, "pct_ventas": 0.2, "pct_pedidos": 0.16, "pct_clientes": 0.18}, {"label": "LURIGANCHO", "ventas": 1771.1, "pedidos": 14, "clientes": 9, "ticket_promedio": 126.51, "pct_ventas": 0.19, "pct_pedidos": 0.32, "pct_clientes": 0.32}, {"label": "PUCUSANA", "ventas": 1056.97, "pedidos": 6, "clientes": 2, "ticket_promedio": 176.16, "pct_ventas": 0.11, "pct_pedidos": 0.14, "pct_clientes": 0.07}, {"label": "PUNTA NEGRA", "ventas": 1023.8, "pedidos": 4, "clientes": 2, "ticket_promedio": 255.95, "pct_ventas": 0.11, "pct_pedidos": 0.09, "pct_clientes": 0.07}, {"label": "CIENEGUILLA", "ventas": 933.19, "pedidos": 5, "clientes": 3, "ticket_promedio": 186.64, "pct_ventas": 0.1, "pct_pedidos": 0.11, "pct_clientes": 0.11}, {"label": "SANTA MARIA DEL MAR", "ventas": 932.41, "pedidos": 4, "clientes": 3, "ticket_promedio": 233.1, "pct_ventas": 0.1, "pct_pedidos": 0.09, "pct_clientes": 0.11}, {"label": "PACHACAMAC", "ventas": 448.3, "pedidos": 2, "clientes": 1, "ticket_promedio": 224.15, "pct_ventas": 0.05, "pct_pedidos": 0.05, "pct_clientes": 0.04}, {"label": "SAN BARTOLO", "ventas": 446.61, "pedidos": 2, "clientes": 1, "ticket_promedio": 223.31, "pct_ventas": 0.05, "pct_pedidos": 0.05, "pct_clientes": 0.04}, {"label": "ANCÓN", "ventas": 134.24, "pedidos": 1, "clientes": 1, "ticket_promedio": 134.24, "pct_ventas": 0.01, "pct_pedidos": 0.02, "pct_clientes": 0.04}, {"label": "SANTA ROSA", "ventas": 16.86, "pedidos": 1, "clientes": 1, "ticket_promedio": 16.86, "pct_ventas": 0.0, "pct_pedidos": 0.02, "pct_clientes": 0.04}], "highlights": {"nonlima_top_sales": [{"label": "LA LIBERTAD", "ventas": 30137.07, "pedidos": 133, "clientes": 89, "ticket_promedio": 226.59451127819548, "pct_ventas": 14.264385947939301, "pct_pedidos": 13.854166666666668, "pct_clientes": 13.608562691131498}, {"label": "AREQUIPA", "ventas": 25293.94, "pedidos": 110, "clientes": 79, "ticket_promedio": 229.94490909090908, "pct_ventas": 11.972050444984193, "pct_pedidos": 11.458333333333332, "pct_clientes": 12.079510703363914}, {"label": "CALLAO", "ventas": 25111.99, "pedidos": 142, "clientes": 89, "ticket_promedio": 176.845, "pct_ventas": 11.885930426574058, "pct_pedidos": 14.791666666666666, "pct_clientes": 13.608562691131498}], "lima_top_sales": [{"label": "SAN ISIDRO", "ventas": 128290.86, "pedidos": 295, "clientes": 193, "ticket_promedio": 434.8842711864407, "pct_ventas": 13.840755989992303, "pct_pedidos": 6.744398719707362, "pct_clientes": 6.90271816881259}, {"label": "SANTIAGO DE SURCO", "ventas": 125083.26, "pedidos": 702, "clientes": 470, "ticket_promedio": 178.18128205128204, "pct_ventas": 13.494701649772747, "pct_pedidos": 16.049382716049383, "pct_clientes": 16.80972818311874}, {"label": "MIRAFLORES", "ventas": 107056.45, "pedidos": 478, "clientes": 300, "ticket_promedio": 223.96746861924686, "pct_ventas": 11.549865684935087, "pct_pedidos": 10.928212162780063, "pct_clientes": 10.72961373390558}], "lima_top_orders": [{"label": "SANTIAGO DE SURCO", "ventas": 125083.26, "pedidos": 702, "clientes": 470, "ticket_promedio": 178.18128205128204, "pct_ventas": 13.494701649772747, "pct_pedidos": 16.049382716049383, "pct_clientes": 16.80972818311874}, {"label": "MIRAFLORES", "ventas": 107056.45, "pedidos": 478, "clientes": 300, "ticket_promedio": 223.96746861924686, "pct_ventas": 11.549865684935087, "pct_pedidos": 10.928212162780063, "pct_clientes": 10.72961373390558}, {"label": "SAN BORJA", "ventas": 54159.5, "pedidos": 312, "clientes": 207, "ticket_promedio": 173.58814102564102, "pct_ventas": 5.8430384209754935, "pct_pedidos": 7.133058984910837, "pct_clientes": 7.4034334763948495}]}}</script>
+
+<script id="dashboard-data" type="application/json">{"summary":{"report_generated":"2026-07-02 18:45","period":"01/01/2026 al 30/06/2026","total_positive_orders":6782,"total_positive_sales_no_igv_no_shipping":1379145.93,"total_nc_count":41,"total_nc_amount_no_igv":-4674.82,"total_net_sales_no_igv_no_shipping":1374471.11,"total_clients":4446,"orders_lima_districts":4374,"sales_lima_districts":926906.45,"clients_lima_districts":2788,"orders_non_lima":960,"sales_non_lima":211274.92,"clients_non_lima":654,"orders_unknown":1405,"sales_unknown":226656.14,"orders_lima_province_not_district":43,"sales_lima_province_not_district":9633.6,"clients_lima_province_not_district":35,"sales_rows":6975,"sales_valid_rows":6823,"sales_anulled_rows":152,"sales_credit_note_rows":41,"detail_rows":22093,"detail_unique_keys":6932,"positive_orders_matched_detail":6782,"positive_orders_unmatched_detail":0,"credit_notes_allocated_location":29,"credit_notes_unallocated_location":12,"shipping_total_incl_detail_unique":0.0,"detail_keys_not_positive_sales":150,"pct_orders_unknown":20.72,"pct_sales_unknown":16.49,"pct_sales_lima":67.44,"pct_sales_non_lima":15.37},"chartTotals":{"nonlima":{"ventas":211274.92,"pedidos":960.0,"clientes":654.0},"lima":{"ventas":926906.45,"pedidos":4374.0,"clientes":2796.0}},"nonlima":[{"label":"LA LIBERTAD","ventas":30137.07,"pedidos":133,"clientes":89,"ticket_promedio":226.59,"pct_ventas":14.26,"pct_pedidos":13.85,"pct_clientes":13.61},{"label":"AREQUIPA","ventas":25293.94,"pedidos":110,"clientes":79,"ticket_promedio":229.94,"pct_ventas":11.97,"pct_pedidos":11.46,"pct_clientes":12.08},{"label":"CALLAO","ventas":25111.99,"pedidos":142,"clientes":89,"ticket_promedio":176.84,"pct_ventas":11.89,"pct_pedidos":14.79,"pct_clientes":13.61},{"label":"LAMBAYEQUE","ventas":17730.31,"pedidos":82,"clientes":53,"ticket_promedio":216.22,"pct_ventas":8.39,"pct_pedidos":8.54,"pct_clientes":8.1},{"label":"ANCASH","ventas":15751.78,"pedidos":61,"clientes":45,"ticket_promedio":258.23,"pct_ventas":7.46,"pct_pedidos":6.35,"pct_clientes":6.88},{"label":"ICA","ventas":15393.24,"pedidos":66,"clientes":43,"ticket_promedio":233.23,"pct_ventas":7.29,"pct_pedidos":6.88,"pct_clientes":6.57},{"label":"PIURA","ventas":14746.68,"pedidos":71,"clientes":54,"ticket_promedio":207.7,"pct_ventas":6.98,"pct_pedidos":7.4,"pct_clientes":8.26},{"label":"JUNIN","ventas":9360.52,"pedidos":40,"clientes":32,"ticket_promedio":234.01,"pct_ventas":4.43,"pct_pedidos":4.17,"pct_clientes":4.89},{"label":"CAJAMARCA","ventas":8440.52,"pedidos":41,"clientes":27,"ticket_promedio":205.87,"pct_ventas":4.0,"pct_pedidos":4.27,"pct_clientes":4.13},{"label":"CUSCO","ventas":8189.87,"pedidos":40,"clientes":29,"ticket_promedio":204.75,"pct_ventas":3.88,"pct_pedidos":4.17,"pct_clientes":4.43},{"label":"PUNO","ventas":5735.31,"pedidos":20,"clientes":9,"ticket_promedio":286.77,"pct_ventas":2.71,"pct_pedidos":2.08,"pct_clientes":1.38},{"label":"SAN MARTIN","ventas":4748.81,"pedidos":22,"clientes":14,"ticket_promedio":215.86,"pct_ventas":2.25,"pct_pedidos":2.29,"pct_clientes":2.14},{"label":"APURIMAC","ventas":4383.51,"pedidos":14,"clientes":9,"ticket_promedio":313.11,"pct_ventas":2.07,"pct_pedidos":1.46,"pct_clientes":1.38},{"label":"TACNA","ventas":4363.41,"pedidos":17,"clientes":14,"ticket_promedio":256.67,"pct_ventas":2.07,"pct_pedidos":1.77,"pct_clientes":2.14},{"label":"UCAYALI","ventas":4054.45,"pedidos":17,"clientes":11,"ticket_promedio":238.5,"pct_ventas":1.92,"pct_pedidos":1.77,"pct_clientes":1.68},{"label":"AYACUCHO","ventas":3319.34,"pedidos":20,"clientes":14,"ticket_promedio":165.97,"pct_ventas":1.57,"pct_pedidos":2.08,"pct_clientes":2.14},{"label":"PASCO","ventas":2515.4,"pedidos":8,"clientes":6,"ticket_promedio":314.43,"pct_ventas":1.19,"pct_pedidos":0.83,"pct_clientes":0.92},{"label":"TUMBES","ventas":2310.04,"pedidos":11,"clientes":7,"ticket_promedio":210.0,"pct_ventas":1.09,"pct_pedidos":1.15,"pct_clientes":1.07},{"label":"LORETO","ventas":2246.74,"pedidos":12,"clientes":9,"ticket_promedio":187.23,"pct_ventas":1.06,"pct_pedidos":1.25,"pct_clientes":1.38},{"label":"AMAZONAS","ventas":1698.44,"pedidos":8,"clientes":3,"ticket_promedio":212.31,"pct_ventas":0.8,"pct_pedidos":0.83,"pct_clientes":0.46},{"label":"HUANCAVELICA","ventas":1468.82,"pedidos":10,"clientes":5,"ticket_promedio":146.88,"pct_ventas":0.7,"pct_pedidos":1.04,"pct_clientes":0.76},{"label":"MOQUEGUA","ventas":1258.95,"pedidos":6,"clientes":4,"ticket_promedio":209.82,"pct_ventas":0.6,"pct_pedidos":0.62,"pct_clientes":0.61},{"label":"HUANUCO","ventas":1059.98,"pedidos":3,"clientes":3,"ticket_promedio":353.33,"pct_ventas":0.5,"pct_pedidos":0.31,"pct_clientes":0.46},{"label":"MADRE DE DIOS","ventas":1029.32,"pedidos":2,"clientes":2,"ticket_promedio":514.66,"pct_ventas":0.49,"pct_pedidos":0.21,"pct_clientes":0.31},{"label":"EXTERIOR","ventas":926.48,"pedidos":4,"clientes":4,"ticket_promedio":231.62,"pct_ventas":0.44,"pct_pedidos":0.42,"pct_clientes":0.61}],"lima":[{"label":"SAN ISIDRO","ventas":128290.86,"pedidos":295,"clientes":193,"ticket_promedio":434.88,"pct_ventas":13.84,"pct_pedidos":6.74,"pct_clientes":6.9},{"label":"SANTIAGO DE SURCO","ventas":125083.26,"pedidos":702,"clientes":470,"ticket_promedio":178.18,"pct_ventas":13.49,"pct_pedidos":16.05,"pct_clientes":16.81},{"label":"MIRAFLORES","ventas":107056.45,"pedidos":478,"clientes":300,"ticket_promedio":223.97,"pct_ventas":11.55,"pct_pedidos":10.93,"pct_clientes":10.73},{"label":"SAN BORJA","ventas":54159.5,"pedidos":312,"clientes":207,"ticket_promedio":173.59,"pct_ventas":5.84,"pct_pedidos":7.13,"pct_clientes":7.4},{"label":"LA MOLINA","ventas":51535.92,"pedidos":273,"clientes":183,"ticket_promedio":188.78,"pct_ventas":5.56,"pct_pedidos":6.24,"pct_clientes":6.55},{"label":"JESÚS MARÍA","ventas":39186.57,"pedidos":202,"clientes":128,"ticket_promedio":193.99,"pct_ventas":4.23,"pct_pedidos":4.62,"pct_clientes":4.58},{"label":"CHORRILLOS","ventas":38048.88,"pedidos":123,"clientes":57,"ticket_promedio":309.34,"pct_ventas":4.1,"pct_pedidos":2.81,"pct_clientes":2.04},{"label":"SAN MIGUEL","ventas":35258.52,"pedidos":175,"clientes":114,"ticket_promedio":201.48,"pct_ventas":3.8,"pct_pedidos":4.0,"pct_clientes":4.08},{"label":"LIMA","ventas":24976.1,"pedidos":127,"clientes":79,"ticket_promedio":196.66,"pct_ventas":2.69,"pct_pedidos":2.9,"pct_clientes":2.83},{"label":"MAGDALENA","ventas":24882.81,"pedidos":130,"clientes":89,"ticket_promedio":191.41,"pct_ventas":2.68,"pct_pedidos":2.97,"pct_clientes":3.18},{"label":"SAN JUAN DE LURIGANCHO","ventas":23561.84,"pedidos":131,"clientes":83,"ticket_promedio":179.86,"pct_ventas":2.54,"pct_pedidos":2.99,"pct_clientes":2.97},{"label":"PUEBLO LIBRE","ventas":23240.66,"pedidos":119,"clientes":80,"ticket_promedio":195.3,"pct_ventas":2.51,"pct_pedidos":2.72,"pct_clientes":2.86},{"label":"SAN MARTÍN DE PORRES","ventas":22863.77,"pedidos":116,"clientes":73,"ticket_promedio":197.1,"pct_ventas":2.47,"pct_pedidos":2.65,"pct_clientes":2.61},{"label":"LINCE","ventas":22785.04,"pedidos":119,"clientes":70,"ticket_promedio":191.47,"pct_ventas":2.46,"pct_pedidos":2.72,"pct_clientes":2.5},{"label":"BARRANCO","ventas":22626.63,"pedidos":62,"clientes":39,"ticket_promedio":364.95,"pct_ventas":2.44,"pct_pedidos":1.42,"pct_clientes":1.39},{"label":"SAN JUAN DE MIRAFLORES","ventas":19946.39,"pedidos":98,"clientes":51,"ticket_promedio":203.53,"pct_ventas":2.15,"pct_pedidos":2.24,"pct_clientes":1.82},{"label":"LOS OLIVOS","ventas":19608.02,"pedidos":108,"clientes":71,"ticket_promedio":181.56,"pct_ventas":2.12,"pct_pedidos":2.47,"pct_clientes":2.54},{"label":"SURQUILLO","ventas":19396.98,"pedidos":114,"clientes":77,"ticket_promedio":170.15,"pct_ventas":2.09,"pct_pedidos":2.61,"pct_clientes":2.75},{"label":"ATE","ventas":16064.32,"pedidos":104,"clientes":62,"ticket_promedio":154.46,"pct_ventas":1.73,"pct_pedidos":2.38,"pct_clientes":2.22},{"label":"COMAS","ventas":14107.61,"pedidos":68,"clientes":49,"ticket_promedio":207.46,"pct_ventas":1.52,"pct_pedidos":1.55,"pct_clientes":1.75},{"label":"LA VICTORIA","ventas":11476.31,"pedidos":65,"clientes":42,"ticket_promedio":176.56,"pct_ventas":1.24,"pct_pedidos":1.49,"pct_clientes":1.5},{"label":"SANTA ANITA","ventas":10658.98,"pedidos":64,"clientes":34,"ticket_promedio":166.55,"pct_ventas":1.15,"pct_pedidos":1.46,"pct_clientes":1.22},{"label":"RÍMAC","ventas":9112.83,"pedidos":54,"clientes":26,"ticket_promedio":168.76,"pct_ventas":0.98,"pct_pedidos":1.23,"pct_clientes":0.93},{"label":"BREÑA","ventas":9040.08,"pedidos":42,"clientes":31,"ticket_promedio":215.24,"pct_ventas":0.98,"pct_pedidos":0.96,"pct_clientes":1.11},{"label":"VILLA EL SALVADOR","ventas":8453.86,"pedidos":44,"clientes":26,"ticket_promedio":192.13,"pct_ventas":0.91,"pct_pedidos":1.01,"pct_clientes":0.93},{"label":"INDEPENDENCIA","ventas":6361.07,"pedidos":33,"clientes":20,"ticket_promedio":192.76,"pct_ventas":0.69,"pct_pedidos":0.75,"pct_clientes":0.72},{"label":"VILLA MARÍA DEL TRIUNFO","ventas":6020.01,"pedidos":39,"clientes":28,"ticket_promedio":154.36,"pct_ventas":0.65,"pct_pedidos":0.89,"pct_clientes":1.0},{"label":"SAN LUIS","ventas":5954.06,"pedidos":33,"clientes":21,"ticket_promedio":180.43,"pct_ventas":0.64,"pct_pedidos":0.75,"pct_clientes":0.75},{"label":"PUENTE PIEDRA","ventas":5468.92,"pedidos":33,"clientes":17,"ticket_promedio":165.72,"pct_ventas":0.59,"pct_pedidos":0.75,"pct_clientes":0.61},{"label":"CARABAYLLO","ventas":4255.28,"pedidos":20,"clientes":15,"ticket_promedio":212.76,"pct_ventas":0.46,"pct_pedidos":0.46,"pct_clientes":0.54},{"label":"EL AGUSTINO","ventas":3147.6,"pedidos":15,"clientes":12,"ticket_promedio":209.84,"pct_ventas":0.34,"pct_pedidos":0.34,"pct_clientes":0.43},{"label":"CHACLACAYO","ventas":2938.64,"pedidos":13,"clientes":12,"ticket_promedio":226.05,"pct_ventas":0.32,"pct_pedidos":0.3,"pct_clientes":0.43},{"label":"PUNTA HERMOSA","ventas":2709.71,"pedidos":17,"clientes":9,"ticket_promedio":159.39,"pct_ventas":0.29,"pct_pedidos":0.39,"pct_clientes":0.32},{"label":"LURIN","ventas":1865.49,"pedidos":7,"clientes":5,"ticket_promedio":266.5,"pct_ventas":0.2,"pct_pedidos":0.16,"pct_clientes":0.18},{"label":"LURIGANCHO","ventas":1771.1,"pedidos":14,"clientes":9,"ticket_promedio":126.51,"pct_ventas":0.19,"pct_pedidos":0.32,"pct_clientes":0.32},{"label":"PUCUSANA","ventas":1056.97,"pedidos":6,"clientes":2,"ticket_promedio":176.16,"pct_ventas":0.11,"pct_pedidos":0.14,"pct_clientes":0.07},{"label":"PUNTA NEGRA","ventas":1023.8,"pedidos":4,"clientes":2,"ticket_promedio":255.95,"pct_ventas":0.11,"pct_pedidos":0.09,"pct_clientes":0.07},{"label":"CIENEGUILLA","ventas":933.19,"pedidos":5,"clientes":3,"ticket_promedio":186.64,"pct_ventas":0.1,"pct_pedidos":0.11,"pct_clientes":0.11},{"label":"SANTA MARIA DEL MAR","ventas":932.41,"pedidos":4,"clientes":3,"ticket_promedio":233.1,"pct_ventas":0.1,"pct_pedidos":0.09,"pct_clientes":0.11},{"label":"PACHACAMAC","ventas":448.3,"pedidos":2,"clientes":1,"ticket_promedio":224.15,"pct_ventas":0.05,"pct_pedidos":0.05,"pct_clientes":0.04},{"label":"SAN BARTOLO","ventas":446.61,"pedidos":2,"clientes":1,"ticket_promedio":223.31,"pct_ventas":0.05,"pct_pedidos":0.05,"pct_clientes":0.04},{"label":"ANCÓN","ventas":134.24,"pedidos":1,"clientes":1,"ticket_promedio":134.24,"pct_ventas":0.01,"pct_pedidos":0.02,"pct_clientes":0.04},{"label":"SANTA ROSA","ventas":16.86,"pedidos":1,"clientes":1,"ticket_promedio":16.86,"pct_ventas":0.0,"pct_pedidos":0.02,"pct_clientes":0.04}],"highlights":{"nonlima_top_sales":[{"label":"LA LIBERTAD","ventas":30137.07,"pedidos":133,"clientes":89,"ticket_promedio":226.59451127819548,"pct_ventas":14.264385947939301,"pct_pedidos":13.854166666666668,"pct_clientes":13.608562691131498},{"label":"AREQUIPA","ventas":25293.94,"pedidos":110,"clientes":79,"ticket_promedio":229.94490909090908,"pct_ventas":11.972050444984193,"pct_pedidos":11.458333333333332,"pct_clientes":12.079510703363914},{"label":"CALLAO","ventas":25111.99,"pedidos":142,"clientes":89,"ticket_promedio":176.845,"pct_ventas":11.885930426574058,"pct_pedidos":14.791666666666666,"pct_clientes":13.608562691131498}],"lima_top_sales":[{"label":"SAN ISIDRO","ventas":128290.86,"pedidos":295,"clientes":193,"ticket_promedio":434.8842711864407,"pct_ventas":13.840755989992303,"pct_pedidos":6.744398719707362,"pct_clientes":6.90271816881259},{"label":"SANTIAGO DE SURCO","ventas":125083.26,"pedidos":702,"clientes":470,"ticket_promedio":178.18128205128204,"pct_ventas":13.494701649772747,"pct_pedidos":16.049382716049383,"pct_clientes":16.80972818311874},{"label":"MIRAFLORES","ventas":107056.45,"pedidos":478,"clientes":300,"ticket_promedio":223.96746861924686,"pct_ventas":11.549865684935087,"pct_pedidos":10.928212162780063,"pct_clientes":10.72961373390558}],"lima_top_orders":[{"label":"SANTIAGO DE SURCO","ventas":125083.26,"pedidos":702,"clientes":470,"ticket_promedio":178.18128205128204,"pct_ventas":13.494701649772747,"pct_pedidos":16.049382716049383,"pct_clientes":16.80972818311874},{"label":"MIRAFLORES","ventas":107056.45,"pedidos":478,"clientes":300,"ticket_promedio":223.96746861924686,"pct_ventas":11.549865684935087,"pct_pedidos":10.928212162780063,"pct_clientes":10.72961373390558},{"label":"SAN BORJA","ventas":54159.5,"pedidos":312,"clientes":207,"ticket_promedio":173.58814102564102,"pct_ventas":5.8430384209754935,"pct_pedidos":7.133058984910837,"pct_clientes":7.4034334763948495}]},"productTops":{"nonlima":{"ICA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":27.0,"pedidos":25,"pct_qty":11.74},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":15.0,"pedidos":15,"pct_qty":6.52},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":12.0,"pedidos":11,"pct_qty":5.22},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":11.0,"pedidos":11,"pct_qty":4.78},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":11.0,"pedidos":11,"pct_qty":4.78}],"LORETO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":6.0,"pedidos":6,"pct_qty":18.18},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":4.0,"pedidos":4,"pct_qty":12.12},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":3.0,"pedidos":3,"pct_qty":9.09},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":3.0,"pedidos":3,"pct_qty":9.09},{"sku":"A609","producto":"Mouth Tape - Good Night (Green)","qty":3.0,"pedidos":2,"pct_qty":9.09}],"CAJAMARCA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":17.0,"pedidos":17,"pct_qty":14.66},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":12.0,"pedidos":12,"pct_qty":10.34},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":12.0,"pedidos":12,"pct_qty":10.34},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":9.0,"pedidos":9,"pct_qty":7.76},{"sku":"A552","producto":"CYBELLE Serum Hidratante de Acido Hialuronico x 30ml","qty":8.0,"pedidos":8,"pct_qty":6.9}],"LA LIBERTAD":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":50.0,"pedidos":50,"pct_qty":11.47},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":33.0,"pedidos":32,"pct_qty":7.57},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":22.0,"pedidos":22,"pct_qty":5.05},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":22.0,"pedidos":20,"pct_qty":5.05},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":20.0,"pedidos":20,"pct_qty":4.59}],"LAMBAYEQUE":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":43.0,"pedidos":37,"pct_qty":16.73},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":22.0,"pedidos":21,"pct_qty":8.56},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":15.0,"pedidos":13,"pct_qty":5.84},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":10.0,"pedidos":10,"pct_qty":3.89},{"sku":"A553","producto":"Athena  Bio Vitamin C Ampoule x 30 ml","qty":10.0,"pedidos":8,"pct_qty":3.89}],"SAN MARTIN":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":6.0,"pedidos":6,"pct_qty":9.23},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":5.0,"pedidos":4,"pct_qty":7.69},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":4.0,"pedidos":4,"pct_qty":6.15},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":4.0,"pedidos":4,"pct_qty":6.15},{"sku":"A346","producto":"LASH Elixir para pestañas y cejas 9ml","qty":4.0,"pedidos":3,"pct_qty":6.15}],"CUSCO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":16.0,"pedidos":16,"pct_qty":12.5},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":9.0,"pedidos":9,"pct_qty":7.03},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":9.0,"pedidos":8,"pct_qty":7.03},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":8.0,"pedidos":8,"pct_qty":6.25},{"sku":"A533","producto":"Aceite de Ricino","qty":8.0,"pedidos":2,"pct_qty":6.25}],"CALLAO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":42.0,"pedidos":41,"pct_qty":10.69},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":27.0,"pedidos":26,"pct_qty":6.87},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":19.0,"pedidos":19,"pct_qty":4.83},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":19.0,"pedidos":19,"pct_qty":4.83},{"sku":"A551","producto":"THEIA Crema Ultra Reparadora para contorno de Ojos x 30ml","qty":19.0,"pedidos":18,"pct_qty":4.83}],"JUNIN":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":22.0,"pedidos":17,"pct_qty":16.79},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":11.0,"pedidos":10,"pct_qty":8.4},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":8.0,"pedidos":8,"pct_qty":6.11},{"sku":"A588","producto":"BLUSH RUBOR - MAGNETIC ROSE","qty":6.0,"pedidos":6,"pct_qty":4.58},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":6.0,"pedidos":6,"pct_qty":4.58}],"APURIMAC":[{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":5.0,"pedidos":5,"pct_qty":7.94},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":5.0,"pedidos":5,"pct_qty":7.94},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":4.0,"pedidos":4,"pct_qty":6.35},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":3.0,"pedidos":3,"pct_qty":4.76},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":3.0,"pedidos":3,"pct_qty":4.76}],"ANCASH":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":29.0,"pedidos":26,"pct_qty":13.88},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":15.0,"pedidos":14,"pct_qty":7.18},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":13.0,"pedidos":12,"pct_qty":6.22},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":12.0,"pedidos":12,"pct_qty":5.74},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":11.0,"pedidos":11,"pct_qty":5.26}],"AREQUIPA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":44.0,"pedidos":43,"pct_qty":11.06},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":32.0,"pedidos":31,"pct_qty":8.04},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":28.0,"pedidos":26,"pct_qty":7.04},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":25.0,"pedidos":24,"pct_qty":6.28},{"sku":"A583","producto":"MAYU Tónico Hidratante Iluminadora 50ml","qty":16.0,"pedidos":15,"pct_qty":4.02}],"PIURA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":26.0,"pedidos":26,"pct_qty":11.56},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":18.0,"pedidos":16,"pct_qty":8.0},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":15.0,"pedidos":15,"pct_qty":6.67},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":15.0,"pedidos":14,"pct_qty":6.67},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":13.0,"pedidos":12,"pct_qty":5.78}],"AMAZONAS":[{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":4.0,"pedidos":4,"pct_qty":15.38},{"sku":"A507","producto":"KISS MY FACE - Pasta de Dientes Citrus libre de flúor 100% natural","qty":4.0,"pedidos":2,"pct_qty":15.38},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":3.0,"pedidos":3,"pct_qty":11.54},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":2.0,"pedidos":2,"pct_qty":7.69},{"sku":"A588","producto":"BLUSH RUBOR - MAGNETIC ROSE","qty":1.0,"pedidos":1,"pct_qty":3.85}],"PUNO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":11.0,"pedidos":10,"pct_qty":12.5},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":7.0,"pedidos":5,"pct_qty":7.95},{"sku":"A525","producto":"GUANTE EXFOLIANTE CORPORAL ROSADO","qty":5.0,"pedidos":5,"pct_qty":5.68},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":5.0,"pedidos":4,"pct_qty":5.68},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":4.0,"pedidos":4,"pct_qty":4.55}],"EXTERIOR":[{"sku":"A365","producto":"3 TOALLAS DE ALGODÓN ORGANICO PIMA PERUANO Para limpieza facial","qty":2.0,"pedidos":1,"pct_qty":13.33},{"sku":"A364","producto":"5 COTTON PADS DE ALGODÓN PIMA PERUANO para limpieza facial","qty":1.0,"pedidos":1,"pct_qty":6.67},{"sku":"A553","producto":"Athena  Bio Vitamin C Ampoule x 30 ml","qty":1.0,"pedidos":1,"pct_qty":6.67},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":1.0,"pedidos":1,"pct_qty":6.67},{"sku":"GP","producto":"GUA SHA TULIP EDICIÓN PIEDRA HUAMANGA + Taller online gratuito","qty":1.0,"pedidos":1,"pct_qty":6.67}],"PASCO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":4.0,"pedidos":3,"pct_qty":12.12},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":3.0,"pedidos":3,"pct_qty":9.09},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":3.0,"pedidos":3,"pct_qty":9.09},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":3.0,"pedidos":2,"pct_qty":9.09},{"sku":"A552","producto":"CYBELLE Serum Hidratante de Acido Hialuronico x 30ml","qty":2.0,"pedidos":2,"pct_qty":6.06}],"HUANCAVELICA":[{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":4.0,"pedidos":4,"pct_qty":14.29},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":4.0,"pedidos":4,"pct_qty":14.29},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":3.0,"pedidos":3,"pct_qty":10.71},{"sku":"A553","producto":"Athena  Bio Vitamin C Ampoule x 30 ml","qty":2.0,"pedidos":2,"pct_qty":7.14},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":2.0,"pedidos":2,"pct_qty":7.14}],"TACNA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":12.0,"pedidos":12,"pct_qty":19.35},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":7.0,"pedidos":6,"pct_qty":11.29},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":4.0,"pedidos":4,"pct_qty":6.45},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":3.0,"pedidos":3,"pct_qty":4.84},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":3.0,"pedidos":3,"pct_qty":4.84}],"TUMBES":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":5.0,"pedidos":5,"pct_qty":12.2},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":3.0,"pedidos":3,"pct_qty":7.32},{"sku":"A11","producto":"BROWNIE Bálsamo para fortalecer y pintar cejas 5g","qty":3.0,"pedidos":2,"pct_qty":7.32},{"sku":"A35","producto":"BROCHA PARA CEJAS dual de bambú","qty":2.0,"pedidos":2,"pct_qty":4.88},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":2.0,"pedidos":2,"pct_qty":4.88}],"AYACUCHO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":9.0,"pedidos":9,"pct_qty":18.75},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":8.0,"pedidos":6,"pct_qty":16.67},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":4.0,"pedidos":4,"pct_qty":8.33},{"sku":"A588","producto":"BLUSH RUBOR - MAGNETIC ROSE","qty":3.0,"pedidos":3,"pct_qty":6.25},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":2.0,"pedidos":2,"pct_qty":4.17}],"UCAYALI":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":5.0,"pedidos":5,"pct_qty":7.69},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":5.0,"pedidos":4,"pct_qty":7.69},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":4.0,"pedidos":4,"pct_qty":6.15},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":4.0,"pedidos":4,"pct_qty":6.15},{"sku":"A584","producto":"VOLUMINOUS LASH - Sérum fortalecedor de cejas y pestañas","qty":4.0,"pedidos":4,"pct_qty":6.15}],"MADRE DE DIOS":[{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":2.0,"pedidos":2,"pct_qty":11.11},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":2.0,"pedidos":2,"pct_qty":11.11},{"sku":"A364","producto":"5 COTTON PADS DE ALGODÓN PIMA PERUANO para limpieza facial","qty":1.0,"pedidos":1,"pct_qty":5.56},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":1.0,"pedidos":1,"pct_qty":5.56},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":1.0,"pedidos":1,"pct_qty":5.56}],"MOQUEGUA":[{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":3.0,"pedidos":1,"pct_qty":17.65},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":2.0,"pedidos":2,"pct_qty":11.76},{"sku":"A346","producto":"LASH Elixir para pestañas y cejas 9ml","qty":2.0,"pedidos":2,"pct_qty":11.76},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":2.0,"pedidos":2,"pct_qty":11.76},{"sku":"A14","producto":"ABSOLUTE BLISS 50ml Tónico para piel mixta o grasa","qty":1.0,"pedidos":1,"pct_qty":5.88}],"HUANUCO":[{"sku":"A552","producto":"CYBELLE Serum Hidratante de Acido Hialuronico x 30ml","qty":2.0,"pedidos":2,"pct_qty":14.29},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":2.0,"pedidos":2,"pct_qty":14.29},{"sku":"A588","producto":"BLUSH RUBOR - MAGNETIC ROSE","qty":1.0,"pedidos":1,"pct_qty":7.14},{"sku":"A35","producto":"BROCHA PARA CEJAS dual de bambú","qty":1.0,"pedidos":1,"pct_qty":7.14},{"sku":"A189","producto":"BROCHA PARA LABIOS LIP BRUSH para aplicar labial","qty":1.0,"pedidos":1,"pct_qty":7.14}]},"lima":{"LA MOLINA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":77.0,"pedidos":77,"pct_qty":10.55},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":56.0,"pedidos":53,"pct_qty":7.67},{"sku":"A551","producto":"THEIA Crema Ultra Reparadora para contorno de Ojos x 30ml","qty":40.0,"pedidos":40,"pct_qty":5.48},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":39.0,"pedidos":39,"pct_qty":5.34},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":38.0,"pedidos":35,"pct_qty":5.21}],"CHORRILLOS":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":112.0,"pedidos":42,"pct_qty":16.67},{"sku":"A346","producto":"LASH Elixir para pestañas y cejas 9ml","qty":92.0,"pedidos":15,"pct_qty":13.69},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":61.0,"pedidos":25,"pct_qty":9.08},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":57.0,"pedidos":28,"pct_qty":8.48},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":54.0,"pedidos":26,"pct_qty":8.04}],"LINCE":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":38.0,"pedidos":37,"pct_qty":9.95},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":30.0,"pedidos":25,"pct_qty":7.85},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":26.0,"pedidos":22,"pct_qty":6.81},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":16.0,"pedidos":16,"pct_qty":4.19},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":14.0,"pedidos":14,"pct_qty":3.66}],"SAN ISIDRO":[{"sku":"36536923","producto":"CALYPSO CREMA HIDRATANTE MULTIPROPÓSITO 50ML","qty":165.0,"pedidos":5,"pct_qty":7.13},{"sku":"36536927","producto":"DOUBLE CLEANSE: ACEITE LIMP FACIAL Y DESMAQ 50ML","qty":155.0,"pedidos":4,"pct_qty":6.7},{"sku":"36536926","producto":"HYGEIA DROPS: JABÓN LIMPIADOR FACIAL 50 ML","qty":147.0,"pedidos":5,"pct_qty":6.35},{"sku":"36536920","producto":"PRAIRIE ELIXIR HUMECTANTE FACIAL 26ML","qty":93.0,"pedidos":5,"pct_qty":4.02},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":90.0,"pedidos":87,"pct_qty":3.89}],"SAN BORJA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":102.0,"pedidos":98,"pct_qty":13.11},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":52.0,"pedidos":51,"pct_qty":6.68},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":37.0,"pedidos":35,"pct_qty":4.76},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":36.0,"pedidos":36,"pct_qty":4.63},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":35.0,"pedidos":33,"pct_qty":4.5}],"SANTIAGO DE SURCO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":211.0,"pedidos":205,"pct_qty":11.09},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":137.0,"pedidos":131,"pct_qty":7.2},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":111.0,"pedidos":105,"pct_qty":5.84},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":85.0,"pedidos":84,"pct_qty":4.47},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":84.0,"pedidos":76,"pct_qty":4.42}],"MIRAFLORES":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":166.0,"pedidos":152,"pct_qty":10.12},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":131.0,"pedidos":70,"pct_qty":7.99},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":88.0,"pedidos":32,"pct_qty":5.37},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":86.0,"pedidos":77,"pct_qty":5.24},{"sku":"A346","producto":"LASH Elixir para pestañas y cejas 9ml","qty":81.0,"pedidos":27,"pct_qty":4.94}],"ATE":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":33.0,"pedidos":30,"pct_qty":13.25},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":18.0,"pedidos":18,"pct_qty":7.23},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":15.0,"pedidos":15,"pct_qty":6.02},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":12.0,"pedidos":12,"pct_qty":4.82},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":12.0,"pedidos":10,"pct_qty":4.82}],"JESÚS MARÍA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":81.0,"pedidos":78,"pct_qty":13.78},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":34.0,"pedidos":34,"pct_qty":5.78},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":33.0,"pedidos":30,"pct_qty":5.61},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":32.0,"pedidos":31,"pct_qty":5.44},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":28.0,"pedidos":28,"pct_qty":4.76}],"SAN JUAN DE LURIGANCHO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":40.0,"pedidos":38,"pct_qty":11.53},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":22.0,"pedidos":21,"pct_qty":6.34},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":18.0,"pedidos":17,"pct_qty":5.19},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":18.0,"pedidos":16,"pct_qty":5.19},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":17.0,"pedidos":15,"pct_qty":4.9}],"LIMA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":38.0,"pedidos":38,"pct_qty":9.69},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":25.0,"pedidos":25,"pct_qty":6.38},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":20.0,"pedidos":20,"pct_qty":5.1},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":19.0,"pedidos":19,"pct_qty":4.85},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":18.0,"pedidos":17,"pct_qty":4.59}],"LA VICTORIA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":26.0,"pedidos":26,"pct_qty":13.98},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":12.0,"pedidos":12,"pct_qty":6.45},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":12.0,"pedidos":11,"pct_qty":6.45},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":10.0,"pedidos":10,"pct_qty":5.38},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":8.0,"pedidos":7,"pct_qty":4.3}],"BARRANCO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":51.0,"pedidos":26,"pct_qty":12.32},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":25.0,"pedidos":12,"pct_qty":6.04},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":22.0,"pedidos":16,"pct_qty":5.31},{"sku":"A588","producto":"BLUSH RUBOR - MAGNETIC ROSE","qty":22.0,"pedidos":12,"pct_qty":5.31},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":20.0,"pedidos":15,"pct_qty":4.83}],"BREÑA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":18.0,"pedidos":17,"pct_qty":13.64},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":10.0,"pedidos":9,"pct_qty":7.58},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":9.0,"pedidos":9,"pct_qty":6.82},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":8.0,"pedidos":8,"pct_qty":6.06},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":7.0,"pedidos":7,"pct_qty":5.3}],"COMAS":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":22.0,"pedidos":19,"pct_qty":11.22},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":17.0,"pedidos":13,"pct_qty":8.67},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":15.0,"pedidos":15,"pct_qty":7.65},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":15.0,"pedidos":13,"pct_qty":7.65},{"sku":"A552","producto":"CYBELLE Serum Hidratante de Acido Hialuronico x 30ml","qty":10.0,"pedidos":10,"pct_qty":5.1}],"SANTA ANITA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":25.0,"pedidos":23,"pct_qty":15.53},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":12.0,"pedidos":11,"pct_qty":7.45},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":11.0,"pedidos":11,"pct_qty":6.83},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":11.0,"pedidos":11,"pct_qty":6.83},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":8.0,"pedidos":8,"pct_qty":4.97}],"MAGDALENA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":44.0,"pedidos":43,"pct_qty":12.02},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":22.0,"pedidos":22,"pct_qty":6.01},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":16.0,"pedidos":14,"pct_qty":4.37},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":14.0,"pedidos":14,"pct_qty":3.83},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":14.0,"pedidos":14,"pct_qty":3.83}],"VILLA MARÍA DEL TRIUNFO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":14.0,"pedidos":13,"pct_qty":14.58},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":7.0,"pedidos":7,"pct_qty":7.29},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":7.0,"pedidos":6,"pct_qty":7.29},{"sku":"A602","producto":"Neceser Lou Botanicals","qty":6.0,"pedidos":2,"pct_qty":6.25},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":4.0,"pedidos":4,"pct_qty":4.17}],"SAN MIGUEL":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":58.0,"pedidos":56,"pct_qty":10.64},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":39.0,"pedidos":36,"pct_qty":7.16},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":28.0,"pedidos":27,"pct_qty":5.14},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":28.0,"pedidos":26,"pct_qty":5.14},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":21.0,"pedidos":20,"pct_qty":3.85}],"LOS OLIVOS":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":45.0,"pedidos":43,"pct_qty":15.0},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":18.0,"pedidos":18,"pct_qty":6.0},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":17.0,"pedidos":17,"pct_qty":5.67},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":16.0,"pedidos":14,"pct_qty":5.33},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":15.0,"pedidos":15,"pct_qty":5.0}],"INDEPENDENCIA":[{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":10.0,"pedidos":8,"pct_qty":11.24},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":9.0,"pedidos":8,"pct_qty":10.11},{"sku":"A552","producto":"CYBELLE Serum Hidratante de Acido Hialuronico x 30ml","qty":6.0,"pedidos":6,"pct_qty":6.74},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":6.0,"pedidos":6,"pct_qty":6.74},{"sku":"A104","producto":"FINGERCITO Dedo Exfoliante facial rosa","qty":6.0,"pedidos":5,"pct_qty":6.74}],"PUEBLO LIBRE":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":46.0,"pedidos":44,"pct_qty":13.37},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":32.0,"pedidos":31,"pct_qty":9.3},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":17.0,"pedidos":16,"pct_qty":4.94},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":16.0,"pedidos":16,"pct_qty":4.65},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":16.0,"pedidos":16,"pct_qty":4.65}],"SURQUILLO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":28.0,"pedidos":28,"pct_qty":9.52},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":22.0,"pedidos":22,"pct_qty":7.48},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":16.0,"pedidos":14,"pct_qty":5.44},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":15.0,"pedidos":13,"pct_qty":5.1},{"sku":"A581","producto":"BLUSH RUBOR - EVERYDAY ROSE","qty":13.0,"pedidos":13,"pct_qty":4.42}],"SAN JUAN DE MIRAFLORES":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":32.0,"pedidos":31,"pct_qty":10.49},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":18.0,"pedidos":18,"pct_qty":5.9},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":17.0,"pedidos":17,"pct_qty":5.57},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":16.0,"pedidos":15,"pct_qty":5.25},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":15.0,"pedidos":15,"pct_qty":4.92}],"SAN MARTÍN DE PORRES":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":34.0,"pedidos":32,"pct_qty":9.94},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":28.0,"pedidos":25,"pct_qty":8.19},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":17.0,"pedidos":16,"pct_qty":4.97},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":16.0,"pedidos":16,"pct_qty":4.68},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":14.0,"pedidos":14,"pct_qty":4.09}],"SANTA MARIA DEL MAR":[{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":4.0,"pedidos":3,"pct_qty":30.77},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":3.0,"pedidos":1,"pct_qty":23.08},{"sku":"A588","producto":"BLUSH RUBOR - MAGNETIC ROSE","qty":1.0,"pedidos":1,"pct_qty":7.69},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":1.0,"pedidos":1,"pct_qty":7.69},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":1.0,"pedidos":1,"pct_qty":7.69}],"CIENEGUILLA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":2.0,"pedidos":2,"pct_qty":16.67},{"sku":"MASTC310126","producto":"Masterclass de Masajes Faciales Enero 2026","qty":2.0,"pedidos":1,"pct_qty":16.67},{"sku":"A365","producto":"3 TOALLAS DE ALGODÓN ORGANICO PIMA PERUANO Para limpieza facial","qty":1.0,"pedidos":1,"pct_qty":8.33},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":1.0,"pedidos":1,"pct_qty":8.33},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":1.0,"pedidos":1,"pct_qty":8.33}],"VILLA EL SALVADOR":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":11.0,"pedidos":11,"pct_qty":8.73},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":8.0,"pedidos":7,"pct_qty":6.35},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":7.0,"pedidos":7,"pct_qty":5.56},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":6.0,"pedidos":6,"pct_qty":4.76},{"sku":"A346","producto":"LASH Elixir para pestañas y cejas 9ml","qty":6.0,"pedidos":6,"pct_qty":4.76}],"CARABAYLLO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":9.0,"pedidos":9,"pct_qty":14.29},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":5.0,"pedidos":5,"pct_qty":7.94},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":5.0,"pedidos":5,"pct_qty":7.94},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":5.0,"pedidos":5,"pct_qty":7.94},{"sku":"A587","producto":"HYGEIA DROPS 100ml Gel de limpieza facial","qty":4.0,"pedidos":4,"pct_qty":6.35}],"RÍMAC":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":14.0,"pedidos":14,"pct_qty":11.11},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":11.0,"pedidos":11,"pct_qty":8.73},{"sku":"GP","producto":"GUA SHA TULIP EDICIÓN PIEDRA HUAMANGA + Taller online gratuito","qty":8.0,"pedidos":8,"pct_qty":6.35},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":7.0,"pedidos":7,"pct_qty":5.56},{"sku":"A602","producto":"Neceser Lou Botanicals","qty":7.0,"pedidos":6,"pct_qty":5.56}],"PUENTE PIEDRA":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":10.0,"pedidos":9,"pct_qty":11.24},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":6.0,"pedidos":5,"pct_qty":6.74},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":5.0,"pedidos":5,"pct_qty":5.62},{"sku":"A586","producto":"DOUBLE CLEANSE 100ml  Aceite de limpieza facial","qty":5.0,"pedidos":4,"pct_qty":5.62},{"sku":"A11","producto":"BROWNIE Bálsamo para fortalecer y pintar cejas 5g","qty":4.0,"pedidos":4,"pct_qty":4.49}],"PUCUSANA":[{"sku":"A14","producto":"ABSOLUTE BLISS 50ml Tónico para piel mixta o grasa","qty":2.0,"pedidos":2,"pct_qty":10.53},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":2.0,"pedidos":2,"pct_qty":10.53},{"sku":"A35","producto":"BROCHA PARA CEJAS dual de bambú","qty":1.0,"pedidos":1,"pct_qty":5.26},{"sku":"A189","producto":"BROCHA PARA LABIOS LIP BRUSH para aplicar labial","qty":1.0,"pedidos":1,"pct_qty":5.26},{"sku":"A11","producto":"BROWNIE Bálsamo para fortalecer y pintar cejas 5g","qty":1.0,"pedidos":1,"pct_qty":5.26}],"SAN LUIS":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":10.0,"pedidos":10,"pct_qty":12.2},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":8.0,"pedidos":8,"pct_qty":9.76},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":6.0,"pedidos":6,"pct_qty":7.32},{"sku":"A551","producto":"THEIA Crema Ultra Reparadora para contorno de Ojos x 30ml","qty":5.0,"pedidos":4,"pct_qty":6.1},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":4.0,"pedidos":4,"pct_qty":4.88}],"EL AGUSTINO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":9.0,"pedidos":9,"pct_qty":21.43},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":3.0,"pedidos":3,"pct_qty":7.14},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":3.0,"pedidos":3,"pct_qty":7.14},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":3.0,"pedidos":3,"pct_qty":7.14},{"sku":"A553","producto":"Athena  Bio Vitamin C Ampoule x 30 ml","qty":2.0,"pedidos":2,"pct_qty":4.76}],"LURIN":[{"sku":"A553","producto":"Athena  Bio Vitamin C Ampoule x 30 ml","qty":2.0,"pedidos":2,"pct_qty":8.33},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":2.0,"pedidos":2,"pct_qty":8.33},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":2.0,"pedidos":2,"pct_qty":8.33},{"sku":"A574","producto":"HERA retinol vegetal 30ml","qty":2.0,"pedidos":2,"pct_qty":8.33},{"sku":"A551","producto":"THEIA Crema Ultra Reparadora para contorno de Ojos x 30ml","qty":2.0,"pedidos":2,"pct_qty":8.33}],"PUNTA HERMOSA":[{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":6.0,"pedidos":6,"pct_qty":13.04},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":5.0,"pedidos":5,"pct_qty":10.87},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":4.0,"pedidos":4,"pct_qty":8.7},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":4.0,"pedidos":3,"pct_qty":8.7},{"sku":"A622","producto":"KABUKI Brush Brocha para rubor, base o polvos","qty":3.0,"pedidos":3,"pct_qty":6.52}],"CHACLACAYO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":9.0,"pedidos":6,"pct_qty":20.0},{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":5.0,"pedidos":5,"pct_qty":11.11},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":4.0,"pedidos":4,"pct_qty":8.89},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":4.0,"pedidos":4,"pct_qty":8.89},{"sku":"A583","producto":"MAYU Tónico Hidratante Iluminadora 50ml","qty":3.0,"pedidos":3,"pct_qty":6.67}],"PUNTA NEGRA":[{"sku":"A551","producto":"THEIA Crema Ultra Reparadora para contorno de Ojos x 30ml","qty":2.0,"pedidos":2,"pct_qty":11.76},{"sku":"A365","producto":"3 TOALLAS DE ALGODÓN ORGANICO PIMA PERUANO Para limpieza facial","qty":1.0,"pedidos":1,"pct_qty":5.88},{"sku":"A35","producto":"BROCHA PARA CEJAS dual de bambú","qty":1.0,"pedidos":1,"pct_qty":5.88},{"sku":"A11","producto":"BROWNIE Bálsamo para fortalecer y pintar cejas 5g","qty":1.0,"pedidos":1,"pct_qty":5.88},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":1.0,"pedidos":1,"pct_qty":5.88}],"LURIGANCHO":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":7.0,"pedidos":6,"pct_qty":28.0},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":4.0,"pedidos":4,"pct_qty":16.0},{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":2.0,"pedidos":2,"pct_qty":8.0},{"sku":"A552","producto":"CYBELLE Serum Hidratante de Acido Hialuronico x 30ml","qty":2.0,"pedidos":2,"pct_qty":8.0},{"sku":"A588","producto":"BLUSH RUBOR - MAGNETIC ROSE","qty":1.0,"pedidos":1,"pct_qty":4.0}],"SAN BARTOLO":[{"sku":"A103","producto":"BULGARIAN ROSE WATER 50ml Agua de rosas de bulgaria","qty":2.0,"pedidos":2,"pct_qty":33.33},{"sku":"A552","producto":"CYBELLE Serum Hidratante de Acido Hialuronico x 30ml","qty":2.0,"pedidos":2,"pct_qty":33.33},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":1.0,"pedidos":1,"pct_qty":16.67},{"sku":"A555","producto":"HYGEIA DROPS 50ml Jabon Limpiador Facial","qty":1.0,"pedidos":1,"pct_qty":16.67}],"ANCÓN":[{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":1.0,"pedidos":1,"pct_qty":50.0},{"sku":"A576","producto":"PRAIRIE Elixir humectante facial 26ml","qty":1.0,"pedidos":1,"pct_qty":50.0}],"SANTA ROSA":[{"sku":"VBA-ABRIL","producto":"Vision Board Abril","qty":1.0,"pedidos":1,"pct_qty":100.0}],"PACHACAMAC":[{"sku":"A582","producto":"BLUSH RUBOR - SUNNY ROSE","qty":1.0,"pedidos":1,"pct_qty":16.67},{"sku":"A554","producto":"CALYPSO Crema Hidratante Facial x 50ml","qty":1.0,"pedidos":1,"pct_qty":16.67},{"sku":"A556","producto":"DOUBLE CLEANSE 50ml Aceite Limpiador Facial & Desmaquillante","qty":1.0,"pedidos":1,"pct_qty":16.67},{"sku":"A622","producto":"KABUKI Brush Brocha para rubor, base o polvos","qty":1.0,"pedidos":1,"pct_qty":16.67},{"sku":"A211","producto":"MARTIDERM - PROTECTOR SOLAR Proteos Screen spf 50+ color fluid cream  40ml","qty":1.0,"pedidos":1,"pct_qty":16.67}]}},"productGenerated":"2026-07-02 18:52"}</script>
 <script>
 const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
 let metric = 'ventas';
-const colors = ['#d8809e','#8a4b64','#f1a7bd','#c49b5a','#6c9a83','#9e6d82','#e5b7c5','#b86b88','#7e5870','#e6c281','#a9c8b6','#d59cb1','#b8a0ae','#e8d4db','#9db9aa','#c77792','#735168','#f0cfd9','#bfa36f','#86a992'];
-const labels = { ventas: 'Ventas', pedidos: 'Pedidos', clientes: 'Clientes' };
-const shortMetric = { ventas: 'S/', pedidos: 'Pedidos', clientes: 'Clientes' };
-function nf(n, decimals=0) { return new Intl.NumberFormat('es-PE', { maximumFractionDigits: decimals, minimumFractionDigits: decimals }).format(n || 0); }
-function money(n) { return 'S/ ' + nf(n || 0, 2); }
-function fmt(v, m=metric) { return m === 'ventas' ? money(v) : nf(v, 0); }
-function pct(v, total) { return total ? ((v/total)*100) : 0; }
-function polar(cx, cy, r, angle) { const a = (angle-90) * Math.PI / 180; return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; }
+const colors = ['#B45F80','#DD8EAA','#7D3654','#C69A5B','#759B83','#F0BFD0','#9D6B83','#E8AFC2','#A27A5A','#86A890','#CC7393','#F5CDDA','#65445A','#D69DB3','#BDA071','#AFC7B7','#F7DDE8','#8C526B','#DAB97D','#6E927C','#BE6F8F','#E7C2CE','#B68A9C','#98B7A6','#C08367'];
+const metricLabels = { ventas: 'Ventas', pedidos: 'Pedidos', clientes: 'Clientes' };
+const metricPct = { ventas: 'pct_ventas', pedidos: 'pct_pedidos', clientes: 'pct_clientes' };
+const nf = (n, d=0) => new Intl.NumberFormat('es-PE', { maximumFractionDigits: d, minimumFractionDigits: d }).format(Number(n || 0));
+const money = n => 'S/ ' + nf(n || 0, 2);
+const fmt = (v, m=metric) => m === 'ventas' ? money(v) : nf(v, 0);
+const byId = id => document.getElementById(id);
+function pct(value, total) { return total ? (Number(value || 0) / total) * 100 : 0; }
+function sortRows(rows, m=metric) { return [...(rows || [])].sort((a,b) => Number(b[m] || 0) - Number(a[m] || 0)); }
+function polar(cx, cy, r, angle) { const a = (angle - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
 function arcPath(cx, cy, rOuter, rInner, start, end) {
-  if (end-start >= 359.999) end = start + 359.99;
-  const [x1,y1] = polar(cx,cy,rOuter,end), [x2,y2] = polar(cx,cy,rOuter,start), [x3,y3] = polar(cx,cy,rInner,start), [x4,y4] = polar(cx,cy,rInner,end);
-  const large = end-start > 180 ? 1 : 0;
+  if (end - start >= 359.999) end = start + 359.99;
+  const [x1,y1] = polar(cx, cy, rOuter, end);
+  const [x2,y2] = polar(cx, cy, rOuter, start);
+  const [x3,y3] = polar(cx, cy, rInner, start);
+  const [x4,y4] = polar(cx, cy, rInner, end);
+  const large = end - start > 180 ? 1 : 0;
   return `M ${x1} ${y1} A ${rOuter} ${rOuter} 0 ${large} 0 ${x2} ${y2} L ${x3} ${y3} A ${rInner} ${rInner} 0 ${large} 1 ${x4} ${y4} Z`;
 }
-function groupedRows(rows) {
-  const topN = +document.getElementById('topSelect').value;
-  const sorted = [...rows].sort((a,b)=>(b[metric]||0)-(a[metric]||0));
+function groupedRows(kind) {
+  const topN = Number(byId('topSelect')?.value || 12);
+  const sorted = sortRows(DATA[kind] || []);
   if (topN >= 999 || sorted.length <= topN) return sorted;
   const top = sorted.slice(0, topN);
   const rest = sorted.slice(topN);
-  const other = { label:'OTROS', ventas:0, pedidos:0, clientes:0, ticket_promedio:null };
-  rest.forEach(r => { other.ventas += r.ventas||0; other.pedidos += r.pedidos||0; other.clientes += r.clientes||0; });
-  other.ticket_promedio = other.pedidos ? other.ventas / other.pedidos : null;
+  const other = rest.reduce((acc, r) => {
+    acc.ventas += Number(r.ventas || 0);
+    acc.pedidos += Number(r.pedidos || 0);
+    acc.clientes += Number(r.clientes || 0);
+    return acc;
+  }, { label: 'OTROS', ventas: 0, pedidos: 0, clientes: 0, ticket_promedio: 0 });
+  other.ticket_promedio = other.pedidos ? other.ventas / other.pedidos : 0;
+  const total = sorted.reduce((s, r) => s + Number(r[metric] || 0), 0);
+  other[metricPct[metric]] = pct(other[metric], total);
   return [...top, other];
 }
-function renderDonut(kind) {
-  const rows = groupedRows(DATA[kind]);
-  const total = rows.reduce((s,r)=>s+(+r[metric]||0),0);
-  const svg = document.getElementById(`chart-${kind}`);
-  const legend = document.getElementById(`legend-${kind}`);
-  svg.innerHTML = '';
-  legend.innerHTML = '';
-  let angle = 0;
-  const bg = document.createElementNS('http://www.w3.org/2000/svg','circle');
-  bg.setAttribute('cx',130); bg.setAttribute('cy',130); bg.setAttribute('r',96); bg.setAttribute('fill','none'); bg.setAttribute('stroke','#f6d8e3'); bg.setAttribute('stroke-width','38');
-  svg.appendChild(bg);
-  rows.forEach((r,i)=>{
-    const val = +r[metric] || 0;
-    if (val <= 0 || total <= 0) return;
-    const seg = val / total * 360;
-    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d', arcPath(130,130,116,76, angle, angle+seg));
-    path.setAttribute('fill', colors[i % colors.length]);
-    path.setAttribute('stroke', '#fff8fb');
-    path.setAttribute('stroke-width', '2');
-    path.innerHTML = `<title>${r.label} · ${fmt(val)} · ${nf(pct(val,total),2)}%</title>`;
-    svg.appendChild(path);
-    angle += seg;
-    const item = document.createElement('div');
-    item.className='legend-item';
-    item.innerHTML = `<span class="swatch" style="background:${colors[i % colors.length]}"></span><span class="legend-name" title="${r.label}">${r.label}</span><span class="legend-val">${fmt(val)} · ${nf(pct(val,total),1)}%</span>`;
-    legend.appendChild(item);
-  });
-  document.getElementById(`center-${kind}`).textContent = metric === 'ventas' ? money(total).replace('S/ ','S/ ') : nf(total,0);
-  document.getElementById(`center-${kind}-label`).textContent = labels[metric];
-  document.getElementById(`total-${kind}`).textContent = fmt(total);
+function renderHero() {
+  const s = DATA.summary || {};
+  const knownOrders = Number(s.orders_lima_districts || 0) + Number(s.orders_non_lima || 0) + Number(s.orders_lima_province_not_district || 0);
+  const totalOrders = Number(s.total_positive_orders || 0);
+  byId('hero-sales').textContent = money(s.total_net_sales_no_igv_no_shipping);
+  byId('hero-coverage').textContent = totalOrders ? nf((knownOrders / totalOrders) * 100, 1) + '%' : '—';
 }
 function renderKPIs() {
-  const s = DATA.summary;
-  const items = [
-    ['Ventas netas', money(s.total_net_sales_no_igv_no_shipping), 'Sin IGV, sin envíos y con notas de crédito aplicadas.'],
-    ['Pedidos válidos', nf(s.total_positive_orders), 'Documentos de venta no anulados; no incluye notas de crédito.'],
-    ['Clientes únicos', nf(s.total_clients), 'Deducción por documento/correo/nombre/teléfono.'],
-    ['Notas de crédito', `${nf(s.total_nc_count)} · ${money(s.total_nc_amount_no_igv)}`, 'Ajuste negativo dentro del neto.'],
-    ['Lima distritos', `${money(s.sales_lima_districts)}`, `${nf(s.orders_lima_districts)} pedidos · ${nf(s.clients_lima_districts)} clientes.`],
-    ['No Lima', `${money(s.sales_non_lima)}`, `${nf(s.orders_non_lima)} pedidos · ${nf(s.clients_non_lima)} clientes.`],
-    ['Sin ubicación', `${money(s.sales_unknown)}`, `${nf(s.orders_unknown)} pedidos · ${s.pct_orders_unknown}% de pedidos sin shipping_state.`],
-    ['Lima provincia', `${money(s.sales_lima_province_not_district)}`, `${nf(s.orders_lima_province_not_district)} pedidos no entran en dona de distritos.`],
+  const s = DATA.summary || {};
+  const kpis = [
+    { label:'Ventas netas', value: money(s.total_net_sales_no_igv_no_shipping), note:'Monto comercial consolidado.', icon:'S/' },
+    { label:'Pedidos válidos', value: nf(s.total_positive_orders), note:'Pedidos positivos considerados.', icon:'#' },
+    { label:'Clientes únicos', value: nf(s.total_clients), note:'Clientes identificados en la base.', icon:'CL' },
+    { label:'Ubicación pendiente', value: nf(s.orders_unknown), note: `${nf(s.pct_orders_unknown, 2)}% de pedidos sin ubicación asignada.`, icon:'!' }
   ];
-  document.getElementById('kpis').innerHTML = items.map(([l,v,n])=>`<article class="card kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></article>`).join('');
+  byId('kpis').innerHTML = kpis.map(k => `
+    <article class="card kpi-card">
+      <div class="top"><div class="kpi-label">${k.label}</div><div class="icon-bubble">${k.icon}</div></div>
+      <div class="kpi-value">${k.value}</div>
+      <div class="kpi-note">${k.note}</div>
+    </article>`).join('');
+}
+function renderDonut(kind) {
+  const rows = groupedRows(kind);
+  const total = rows.reduce((s,r) => s + Number(r[metric] || 0), 0);
+  const svg = byId(`chart-${kind}`);
+  const legend = byId(`legend-${kind}`);
+  let angle = 0;
+  svg.innerHTML = '';
+  if (!rows.length || !total) {
+    svg.innerHTML = '<circle cx="130" cy="130" r="92" fill="#f8ddea" />';
+    legend.innerHTML = '<div class="legend-item"><span class="swatch"></span><div class="legend-label"><b>Sin datos</b><span>0%</span></div><div class="legend-value">0</div></div>';
+    return;
+  }
+  const bg = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  bg.setAttribute('cx', 130); bg.setAttribute('cy', 130); bg.setAttribute('r', 94); bg.setAttribute('fill', 'none'); bg.setAttribute('stroke', '#F8DDEA'); bg.setAttribute('stroke-width', 28);
+  svg.appendChild(bg);
+  rows.forEach((r, i) => {
+    const value = Number(r[metric] || 0);
+    const sweep = value / total * 360;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', arcPath(130, 130, 106, 76, angle, angle + sweep));
+    path.setAttribute('fill', colors[i % colors.length]);
+    path.setAttribute('stroke', '#fff');
+    path.setAttribute('stroke-width', '1.5');
+    path.innerHTML = `<title>${r.label}: ${fmt(value)} · ${nf(pct(value,total), 2)}%</title>`;
+    svg.appendChild(path);
+    angle += sweep;
+  });
+  byId(`total-${kind}`).textContent = fmt(total);
+  byId(`center-${kind}`).textContent = metric === 'ventas' ? money(total).replace(',00','') : nf(total);
+  byId(`center-${kind}-label`).textContent = metricLabels[metric];
+  legend.innerHTML = rows.map((r,i) => {
+    const value = Number(r[metric] || 0);
+    return `<div class="legend-item">
+      <span class="swatch" style="background:${colors[i % colors.length]}"></span>
+      <div class="legend-label"><b title="${r.label}">${r.label}</b><span>${nf(pct(value,total),2)}% de ${metricLabels[metric].toLowerCase()}</span></div>
+      <div class="legend-value">${fmt(value)}</div>
+    </div>`;
+  }).join('');
 }
 function renderInsights() {
-  const nl = DATA.nonlima.slice().sort((a,b)=>b.ventas-a.ventas).slice(0,3);
-  const li = DATA.lima.slice().sort((a,b)=>b.ventas-a.ventas).slice(0,3);
-  const lp = DATA.lima.slice().sort((a,b)=>b.pedidos-a.pedidos).slice(0,3);
-  const s = DATA.summary;
-  document.getElementById('insights').innerHTML = `
-    <article class="insight"><h3>Mayor venta fuera de Lima</h3><p>${nl.map(x=>`<b>${x.label}</b> (${money(x.ventas)} · ${x.pct_ventas}%)`).join(', ')}.</p></article>
-    <article class="insight"><h3>Mayor venta en Lima</h3><p>${li.map(x=>`<b>${x.label}</b> (${money(x.ventas)} · ${x.pct_ventas}%)`).join(', ')}.</p></article>
-    <article class="insight"><h3>Volumen de pedidos Lima</h3><p>${lp.map(x=>`<b>${x.label}</b> (${nf(x.pedidos)} pedidos · ${x.pct_pedidos}%)`).join(', ')}. San Isidro destaca por ticket alto.</p></article>
-  `;
+  const nonTop = sortRows(DATA.nonlima || [])[0];
+  const limaTopSales = sortRows(DATA.lima || [])[0];
+  const limaTopOrders = sortRows(DATA.lima || [], 'pedidos')[0];
+  const s = DATA.summary || {};
+  byId('insights').innerHTML = [
+    { t:'Mayor departamento fuera de Lima', p: nonTop ? `<b>${nonTop.label}</b> lidera con ${money(nonTop.ventas)} y ${nf(nonTop.pedidos)} pedidos.` : 'Sin datos.' },
+    { t:'Mayor distrito por venta', p: limaTopSales ? `<b>${limaTopSales.label}</b> concentra ${money(limaTopSales.ventas)} y ${nf(limaTopSales.pct_ventas,2)}% de Lima.` : 'Sin datos.' },
+    { t:'Mayor distrito por pedidos', p: limaTopOrders ? `<b>${limaTopOrders.label}</b> registra ${nf(limaTopOrders.pedidos)} pedidos y ${nf(limaTopOrders.clientes)} clientes.` : 'Sin datos.' }
+  ].map(x => `<article class="card insight-card"><h3>${x.t}</h3><p>${x.p}</p></article>`).join('');
 }
 function renderTable(kind, filter='') {
-  const rows = DATA[kind].filter(r => r.label.toLowerCase().includes(filter.toLowerCase()));
-  const table = document.getElementById(`table-${kind}`);
-  const maxPct = Math.max(...DATA[kind].map(r=>r[`pct_${metric}`] || 0),1);
+  const rows = sortRows(DATA[kind] || []).filter(r => (r.label || '').toLowerCase().includes((filter || '').toLowerCase().trim()));
+  const table = byId(`table-${kind}`);
+  const max = Math.max(...rows.map(r => Number(r[metric] || 0)), 0);
   table.innerHTML = `<thead><tr>
-    <th>#</th><th>${kind==='lima'?'Distrito':'Departamento'}</th><th class="num">Ventas</th><th class="num">% ventas</th><th class="num">Pedidos</th><th class="num">% pedidos</th><th class="num">Clientes</th><th class="num">% clientes</th><th class="num">Ticket prom.</th><th>Participación</th>
-  </tr></thead><tbody>${rows.map((r,i)=>`
-    <tr>
-      <td class="rank">${i+1}</td><td><b>${r.label}</b></td>
-      <td class="num">${money(r.ventas)}</td><td class="num">${nf(r.pct_ventas,2)}%</td>
-      <td class="num">${nf(r.pedidos)}</td><td class="num">${nf(r.pct_pedidos,2)}%</td>
-      <td class="num">${nf(r.clientes)}</td><td class="num">${nf(r.pct_clientes,2)}%</td>
-      <td class="num">${r.ticket_promedio == null ? '-' : money(r.ticket_promedio)}</td>
-      <td class="barcell"><div class="bar"><span style="width:${Math.max(2, ((r[`pct_${metric}`]||0)/maxPct*100))}%"></span></div></td>
-    </tr>`).join('')}</tbody>`;
+    <th>#</th><th>Ubicación</th><th class="num">Ventas</th><th class="num">% ventas</th><th class="num">Pedidos</th><th class="num">% pedidos</th><th class="num">Clientes</th><th class="num">% clientes</th><th class="num">Ticket prom.</th><th>Peso visual</th>
+  </tr></thead><tbody>${rows.map((r,i) => {
+    const width = max ? Math.max(4, Number(r[metric] || 0) / max * 100) : 0;
+    return `<tr><td class="rank">${i+1}</td><td class="location-cell">${r.label}</td><td class="num">${money(r.ventas)}</td><td class="num">${nf(r.pct_ventas,2)}%</td><td class="num">${nf(r.pedidos)}</td><td class="num">${nf(r.pct_pedidos,2)}%</td><td class="num">${nf(r.clientes)}</td><td class="num">${nf(r.pct_clientes,2)}%</td><td class="num">${money(r.ticket_promedio)}</td><td class="bar-cell"><div class="inline-bar"><span style="width:${width}%"></span></div></td></tr>`;
+  }).join('')}</tbody>`;
+}
+function productLocationOrder(kind) {
+  const keys = Object.keys((DATA.productTops || {})[kind] || {});
+  const order = (DATA[kind] || []).map(r => r.label).filter(label => keys.includes(label));
+  return [...order, ...keys.filter(k => !order.includes(k)).sort()];
+}
+function syncProductLocations(reset=false) {
+  const kind = byId('productKind').value;
+  const select = byId('productLocation');
+  const current = select.value;
+  const locations = productLocationOrder(kind);
+  select.innerHTML = locations.map(l => `<option value="${l}">${l}</option>`).join('');
+  if (!reset && locations.includes(current)) select.value = current;
+}
+function renderProducts() {
+  const kind = byId('productKind').value;
+  const location = byId('productLocation').value;
+  const rows = (((DATA.productTops || {})[kind] || {})[location] || []).slice(0,5);
+  const list = byId('productTopList');
+  const table = byId('productTopTable');
+  if (!rows.length) {
+    list.innerHTML = '<div class="product-item"><div class="product-rank">—</div><div><div class="product-name">Sin datos disponibles</div><div class="product-meta">Selecciona otra ubicación.</div></div></div>';
+    table.innerHTML = '<thead><tr><th>Producto</th></tr></thead><tbody><tr><td>Sin datos</td></tr></tbody>';
+    return;
+  }
+  list.innerHTML = rows.map((r,i) => `<article class="product-item">
+    <div class="product-rank">${i+1}</div>
+    <div><div class="product-name">${r.producto}</div><div class="product-meta">SKU: ${r.sku || '-'} · ${nf(r.pedidos)} pedidos · ${nf(r.pct_qty,2)}% del sitio</div></div>
+    <div class="product-qty">${nf(r.qty,0)} unid.</div>
+  </article>`).join('');
+  table.innerHTML = `<thead><tr><th>#</th><th>Producto</th><th>SKU</th><th class="num">Cantidad</th><th class="num">Pedidos</th><th class="num">% sitio</th></tr></thead><tbody>${rows.map((r,i) => `<tr><td class="rank">${i+1}</td><td class="location-cell">${r.producto}</td><td>${r.sku || '-'}</td><td class="num">${nf(r.qty)}</td><td class="num">${nf(r.pedidos)}</td><td class="num">${nf(r.pct_qty,2)}%</td></tr>`).join('')}</tbody>`;
 }
 function renderValidation() {
-  const s = DATA.summary;
+  const s = DATA.summary || {};
   const items = [
-    ['Filas reporte ventas', nf(s.sales_rows)],
-    ['Docs válidos', nf(s.sales_valid_rows)],
-    ['Pedidos positivos', nf(s.total_positive_orders)],
-    ['Anulados', nf(s.sales_anulled_rows)],
-    ['Base detallada: filas', nf(s.detail_rows)],
-    ['Detalle: claves únicas', nf(s.detail_unique_keys)],
-    ['Pedidos cruzados', `${nf(s.positive_orders_matched_detail)} / ${nf(s.total_positive_orders)}`],
-    ['Detalle no positivo', nf(s.detail_keys_not_positive_sales)],
-    ['NC aplicadas', nf(s.sales_credit_note_rows)],
-    ['NC con ubicación', nf(s.credit_notes_allocated_location)],
-    ['NC sin ubicación', nf(s.credit_notes_unallocated_location)],
-    ['Envío detectado', money(s.shipping_total_incl_detail_unique)],
-    ['Venta positiva', money(s.total_positive_sales_no_igv_no_shipping)],
-    ['Ajuste NC', money(s.total_nc_amount_no_igv)],
-    ['Venta neta final', money(s.total_net_sales_no_igv_no_shipping)],
-    ['Generado', s.report_generated],
+    ['Pedidos válidos', nf(s.total_positive_orders)],
+    ['Clientes únicos', nf(s.total_clients)],
+    ['Venta neta', money(s.total_net_sales_no_igv_no_shipping)],
+    ['Pedidos Lima distritos', nf(s.orders_lima_districts)],
+    ['Pedidos fuera de Lima', nf(s.orders_non_lima)],
+    ['Sin ubicación', nf(s.orders_unknown)],
+    ['Anulados excluidos', nf(s.sales_anulled_rows)],
+    ['Notas de crédito', nf(s.total_nc_count)]
   ];
-  document.getElementById('validation-grid').innerHTML = items.map(([k,v])=>`<div class="val-item"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  byId('validation-grid').innerHTML = items.map(([label, value]) => `<div class="val-item"><small>${label}</small><strong>${value}</strong></div>`).join('');
 }
 function renderAll() {
-  renderKPIs(); renderDonut('nonlima'); renderDonut('lima'); renderInsights(); renderTable('nonlima', document.getElementById('search-nonlima').value); renderTable('lima', document.getElementById('search-lima').value); renderValidation();
+  renderHero();
+  renderKPIs();
+  renderDonut('nonlima');
+  renderDonut('lima');
+  renderInsights();
+  renderTable('nonlima', byId('search-nonlima').value);
+  renderTable('lima', byId('search-lima').value);
+  renderProducts();
+  renderValidation();
 }
-document.querySelectorAll('.metric-btn').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.metric-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active'); metric = btn.dataset.metric; renderAll();
-}));
-document.getElementById('topSelect').addEventListener('change', renderAll);
-document.getElementById('search-nonlima').addEventListener('input', e=>renderTable('nonlima', e.target.value));
-document.getElementById('search-lima').addEventListener('input', e=>renderTable('lima', e.target.value));
 function downloadCSV(kind) {
-  const rows = DATA[kind];
+  const rows = sortRows(DATA[kind] || [], 'ventas');
   const header = ['ubicacion','ventas_sin_igv_sin_envio','pct_ventas','pedidos','pct_pedidos','clientes','pct_clientes','ticket_promedio'];
   const lines = [header.join(',')];
-  rows.forEach(r=>{
+  rows.forEach(r => {
     const vals = [r.label, r.ventas, r.pct_ventas, r.pedidos, r.pct_pedidos, r.clientes, r.pct_clientes, r.ticket_promedio ?? ''];
     lines.push(vals.map(v => '"' + String(v).replaceAll('"','""') + '"').join(','));
   });
-  const blob = new Blob([lines.join('\\n')], {type:'text/csv;charset=utf-8;'});
+  const blob = new Blob([lines.join('\n')], { type:'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href=url; a.download = kind === 'lima' ? 'lou_lima_distritos.csv' : 'lou_departamentos_no_lima.csv'; a.click(); URL.revokeObjectURL(url);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = kind === 'lima' ? 'lou_lima_distritos.csv' : 'lou_departamentos_no_lima.csv';
+  a.click();
+  URL.revokeObjectURL(url);
 }
+function downloadProductCSV() {
+  const kind = byId('productKind').value;
+  const location = byId('productLocation').value;
+  const rows = (((DATA.productTops || {})[kind] || {})[location] || []);
+  const header = ['zona','ubicacion','rank','sku','producto','cantidad','pedidos','pct_cantidad_sitio'];
+  const lines = [header.join(',')];
+  rows.forEach((r,i) => {
+    const vals = [kind === 'lima' ? 'Lima distrito' : 'Departamento no Lima', location, i+1, r.sku || '', r.producto, r.qty, r.pedidos, r.pct_qty];
+    lines.push(vals.map(v => '"' + String(v).replaceAll('"','""') + '"').join(','));
+  });
+  const blob = new Blob([lines.join('\n')], { type:'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const safe = location.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `lou_top_productos_${safe}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+document.querySelectorAll('.metric-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.metric-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    metric = btn.dataset.metric;
+    renderAll();
+  });
+});
+byId('topSelect').addEventListener('change', renderAll);
+byId('search-nonlima').addEventListener('input', e => renderTable('nonlima', e.target.value));
+byId('search-lima').addEventListener('input', e => renderTable('lima', e.target.value));
+byId('productKind').addEventListener('change', () => { syncProductLocations(true); renderProducts(); });
+byId('productLocation').addEventListener('change', renderProducts);
+syncProductLocations(true);
 renderAll();
 </script>
 </body>
